@@ -32,8 +32,3 @@ fcitx5's `classicui.conf` and Heroic's settings are written by their apps. The
 first is a link to the render, so a change made in fcitx5's settings window is
 lost at the next render; change `style.json` instead. Heroic's settings are
 merged, never linked.
-
-## fontconfig takes XML
-
-`fontconfig.conf` puts the font names into XML unescaped. A family name with
-`&` or `<` in it breaks the file, and fontconfig ignores it with a warning.

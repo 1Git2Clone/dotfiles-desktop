@@ -24,9 +24,6 @@ let
     ".config/hypr/hyprlock.conf" = "hyprlock.conf";
     ".config/hypr/hyprqt6engine.conf" = "hyprqt6engine.conf";
     ".config/fcitx5/conf/classicui.conf" = "fcitx5-classicui.conf";
-    # What "sans-serif" and "monospace" mean: GTK, Qt (qtengine asks for
-    # those two) and every app that names no font of its own.
-    ".config/fontconfig/conf.d/50-term-style.conf" = "fontconfig.conf";
     # kdeglobals is merged, not linked: hooks.d/kdeglobals. So are GTK's
     # fonts and caelestia's shell.json: hooks.d/fonts.
   };

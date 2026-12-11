@@ -19,7 +19,7 @@ terminal-only machines and servers.
 
 | Role | What it adds |
 |---|---|
-| `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours and the style's fonts in `kdeglobals`, GTK's fonts, the fontconfig defaults, and `screenshot-ocr` |
+| `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours and the style's fonts in `kdeglobals`, GTK's fonts, and `screenshot-ocr` |
 | `apps` | Vesktop themes, qBittorrent themes, Heroic and Prism themes, spicetify, MangoHud, Neovide, and the game launchers (`~/Games/umu`, `.desktop` entries) |
 | `g502` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart |
 | `assets` | caelestia's wallpapers, the cursor themes, the Hutao-Folders icon theme and the game launchers' icons, from the private dotfiles-assets |

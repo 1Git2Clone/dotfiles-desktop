@@ -27,11 +27,12 @@ Keys you leave out keep the repo's defaults.
 | `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, hyprqt6engine, GTK, KDE, and caelestia's shell, whose own scale becomes `fontSize / 10` |
 | `fontMono` | kitty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
 | `fontMonoSize` | kitty |
-| `fontAntialias` | fontconfig (Qt, the shell, Electron apps and most others), GTK's `font-antialiasing`, KDE's `XftAntialias` |
+| `fontAntialias` | kitty, and every app drawing the two chosen fonts through fontconfig (Qt, the shell, Electron); GTK's `font-antialiasing` and KDE's `XftAntialias`, which are for all fonts |
 | `windowOpacity`, `windowOpacityInactive` | Hyprland's focused and unfocused windows |
 | `terminalOpacity`, `terminalOpacityInactive` | Hyprland's rule for kitty and the floating terminal |
 
-fontconfig's defaults reach further than the list: Qt apps through qtengine,
+fontconfig's defaults, which dotfiles-term's kitty role writes, reach further
+than the list: Qt apps through qtengine,
 which only ever asks for "Sans Serif" and "Monospace"; Neovide; and any app
 that names no font of its own.
 
