@@ -24,6 +24,23 @@
         "url": "https://git.hu-tao.dev/hutao/cli-utils"
       }
     },
+    "dotfiles-assets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790496437,
+        "narHash": "sha256-Vfh3zXZB73N5cX8Yo7h9BN4PjG4PAWo4+ZFRNglJd0E=",
+        "ref": "main",
+        "rev": "03766a33fa1d3c48ecb635b6e1df6e7d664f53fb",
+        "revCount": 7,
+        "type": "git",
+        "url": "https://git.hu-tao.dev/hutao/dotfiles-assets"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://git.hu-tao.dev/hutao/dotfiles-assets"
+      }
+    },
     "dotfiles-term": {
       "inputs": {
         "cli-utils": "cli-utils",
@@ -141,6 +158,7 @@
     },
     "root": {
       "inputs": {
+        "dotfiles-assets": "dotfiles-assets",
         "dotfiles-term": "dotfiles-term"
       }
     },

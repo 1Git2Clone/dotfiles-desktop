@@ -36,4 +36,6 @@ jobs:
       # Both homes (dotfiles-term's roles plus these), both switch apps, every
       # template rendered against the palette, and the Hyprland Lua parsed.
       - name: nix flake check
-        run: nix flake check --print-build-logs
+        # dotfiles-assets is private: an empty stand-in replaces it, so the
+        # assets role builds nothing and no token is needed.
+        run: nix flake check --print-build-logs --no-write-lock-file --override-input dotfiles-assets path:./ci/assets-stub

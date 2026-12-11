@@ -22,10 +22,11 @@ stay for terminal-only machines and servers.
 | `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours in `kdeglobals` (so Kirigami apps follow it), and `screenshot-ocr` |
 | `apps` | Vesktop themes, qBittorrent themes, Heroic and Prism themes, MangoHud, Neovide, and the game launchers (`~/Games/umu`, `.desktop` entries) |
 | `g502` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart |
+| `assets` | caelestia's wallpapers, the cursor themes and the Hutao-Folders icon theme, from the private [dotfiles-assets](https://git.hu-tao.dev/hutao/dotfiles-assets) |
 
 | Home | Roles | Switch |
 |---|---|---|
-| `workstation` | dotfiles-term's five, plus `apps` and `g502` | `nix run .#switch` |
+| `workstation` | dotfiles-term's five, plus `apps`, `g502` and `assets` | `nix run .#switch` |
 | `hyprland` | the same, plus `hyprland` | `nix run .#switch-hyprland` |
 
 Both switches are dotfiles-term's: they check requirements, list the files
@@ -56,6 +57,8 @@ sudo pacman -S solaar
 sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
   swaylock hyprlock hyprpaper fcitx5 cliphist wl-clipboard tesseract tesseract-data-eng libnotify
 paru -S caelestia-shell caelestia-cli
+# under the Hutao-Folders icons
+sudo pacman -S papirus-icon-theme
 # what Hyprland's autostart runs (each fails silently when missing)
 sudo pacman -S gnome-keyring polkit-gnome gammastep bluez-utils trash-cli
 ```
@@ -101,8 +104,25 @@ HyprCapture is a system package: set `HYPRCAPTURE_PLUGIN` (the `.so`) in the
 session's environment to load it. Optionally, set `HYPRCAPTURE_HYPRLAND` to
 the Hyprland release the plugin was built against.
 
-Wallpapers aren't in this repo. hyprpaper and hyprlock show caelestia's
-current pick, `~/.local/state/caelestia/wallpaper/current`.
+hyprpaper and hyprlock show caelestia's current pick,
+`~/.local/state/caelestia/wallpaper/current`.
+
+## Assets
+
+Wallpapers, cursors and folder icons are someone else's art, so they live in
+the private dotfiles-assets repo, this flake's second input:
+
+- **Wallpapers:** linked one by one into `~/Pictures/Wallpapers`, caelestia's
+  `wallpaperDir`, so your own can sit beside them.
+- **Cursors:** every pack with a `cursors/` folder, converted from the Windows
+  files into both XCursor and Hyprland's own format. They're linked into
+  `~/.local/share/icons`; Hyprland uses Hutao-Cursor (`programs.lua`), and in
+  Plasma you pick it once in System Settings.
+- **Folder icons:** Hutao-Folders, built from a Windows `.ico` pack. It's
+  caelestia's `iconTheme`, and Papirus-Dark covers every icon it doesn't draw.
+
+Nix converts the packs once; nothing is installed. After a push to
+dotfiles-assets, `nix flake update dotfiles-assets` picks it up.
 
 ## The G502 X Plus
 
@@ -139,7 +159,7 @@ These stay with the system's package management (nixos-dotfiles on NixOS):
 
 - the apps themselves;
 - spicetify's patched Spotify;
-- fonts, and the GTK, Qt, icon and cursor themes;
+- fonts, and the GTK and Qt themes;
 - the polkit agent and the Stremio service;
 - dconf settings.
 
@@ -153,7 +173,12 @@ the Hyprland Lua. To install the pre-commit hooks once per clone:
 nix develop .#ci -c pre-commit install
 ```
 
-CI runs the same checks on the GitHub mirror.
+CI runs the same checks on the GitHub mirror, with `ci/assets-stub` standing
+in for the private dotfiles-assets, so it needs no token:
+
+```sh
+nix flake check --no-write-lock-file --override-input dotfiles-assets path:./ci/assets-stub
+```
 
 ## License
 

@@ -6,6 +6,7 @@
     ./hyprland.nix
     ./apps.nix
     ./g502.nix
+    ./assets.nix
   ];
 
   options.term.roles =
@@ -14,6 +15,7 @@
         "hyprland"
         "apps"
         "g502"
+        "assets"
       ]
       (
         name:

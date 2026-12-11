@@ -5,10 +5,22 @@
     # Its nixpkgs and home-manager are this flake's too: one home, built once.
     # Locked to a revision: a push there needs `nix flake update dotfiles-term`.
     dotfiles-term.url = "git+https://git.hu-tao.dev/hutao/dotfiles-term?ref=main";
+
+    # Private, someone else's art: wallpapers, cursors, folder icons. Only the
+    # assets role reads it, and CI swaps in ci/assets-stub, so this repo still
+    # builds without a token. A push there needs `nix flake update dotfiles-assets`.
+    dotfiles-assets = {
+      url = "git+https://git.hu-tao.dev/hutao/dotfiles-assets?ref=main";
+      flake = false;
+    };
   };
 
   outputs =
-    { self, dotfiles-term }:
+    {
+      self,
+      dotfiles-term,
+      dotfiles-assets,
+    }:
     let
       system = "x86_64-linux";
       pkgs = dotfiles-term.inputs.nixpkgs.legacyPackages.${system};
@@ -38,6 +50,7 @@
               _module.args = {
                 termFiles = term.files;
                 termSrc = dotfiles-term;
+                assets = dotfiles-assets;
               };
             }
           ];
@@ -48,12 +61,14 @@
         workstation = mkHome [
           "apps"
           "g502"
+          "assets"
         ];
         # A Hyprland + caelestia session as well.
         hyprland = mkHome [
           "hyprland"
           "apps"
           "g502"
+          "assets"
         ];
       };
 
