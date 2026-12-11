@@ -1,0 +1,39 @@
+# Apps
+
+The `apps` role holds config and themes for apps that run on any desktop. The
+themes are templates, so they follow the scheme and the style.
+
+## Vesktop
+
+The caelestia, BasicBackground and DiscordPlus themes are rendered into
+`~/.config/vesktop/themes/`, and `hooks.d/vesktop` makes a running Vesktop
+re-read them. Pick one once in Vesktop's settings.
+
+## Heroic
+
+The caelestia theme is rendered to `~/.config/heroic/themes/caelestia.css`.
+Each switch points Heroic's Custom Themes Path at that folder and selects
+`caelestia.css`, unless you have picked another theme. It is skipped while
+Heroic runs, since Heroic rewrites its settings, and before Heroic's first
+start, which creates them. The theme follows a scheme switch the next time
+Heroic starts.
+
+## Prism Launcher
+
+The caelestia theme is rendered to
+`~/.local/share/PrismLauncher/themes/caelestia/`. Pick it once under
+Settings > Appearance.
+
+## Spotify
+
+spicetify patches a copy of Spotify with caelestia's theme and the
+Marketplace app. A switch runs `~/.local/bin/spicetify-apply`, after the
+colours render; `~/.local/bin/spotify` starts the patched copy. It does
+nothing before Spotify's first start. Restart Spotify after a switch to see a
+change.
+
+## Games
+
+`~/Games/umu` holds hand-written launchers that run games through umu, with
+`.desktop` entries and icons from the `assets` role. MangoHud's config is a
+template, so its colours follow the scheme.

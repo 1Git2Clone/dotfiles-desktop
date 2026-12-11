@@ -1,0 +1,20 @@
+<!-- markdownlint-disable-file MD025 -->
+
+# Summary
+
+[Introduction](introduction.md)
+
+# Guides
+
+- [Installing](guides/installing.md)
+- [Fonts and opacity](guides/style.md)
+- [Colours](guides/colours.md)
+- [caelestia and Hyprland](guides/caelestia.md)
+- [Apps](guides/apps.md)
+- [Assets](guides/assets.md)
+- [The G502 X Plus](guides/g502.md)
+- [Development](guides/development.md)
+
+# Architecture
+
+- [Known hazards](architecture/hazards.md)
