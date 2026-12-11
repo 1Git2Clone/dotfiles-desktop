@@ -38,7 +38,8 @@ hl.window_rule({
   name = "hide-proton-empty-title-splash",
   -- xwayland pins this to Wine/Proton: GTK's untitled modals (the portal's
   -- "replace this file?") are native Wayland, and hiding one hangs the save.
-  match = { initial_title = "^$", float = true, xwayland = true },
+  -- Steam's own menus start untitled too; its games are steam_app_<id>.
+  match = { initial_title = "^$", float = true, xwayland = true, class = "negative:^steam$" },
   workspace = "special:hiddenwindows silent",
   no_focus = true,
   no_anim = true,
