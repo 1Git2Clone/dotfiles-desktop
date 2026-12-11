@@ -183,6 +183,11 @@
               mkdir -p $XDG_CONFIG_HOME/caelestia
               printf '{"bar":{"x":1},"appearance":{"font":{"headline":{"large":{"size":24}}}}}' > $XDG_CONFIG_HOME/caelestia/shell.json
               bash ${self}/home/hyprland/.config/term-colors/hooks.d/fonts $palette style
+              mkdir -p $XDG_CONFIG_HOME/qtengine
+              printf '{"theme":{"style":"Darkly","font":{"family":"Sans Serif","size":12,"weight":-1},"fontFixed":{"family":"Monospace","size":12}}}' > $XDG_CONFIG_HOME/qtengine/config.json
+              bash ${self}/home/hyprland/.config/term-colors/hooks.d/fonts $palette style
+              jq -e '.theme.style == "Darkly" and .theme.font.family == "F A" and .theme.font.size == 11
+                and .theme.font.weight == -1 and .theme.fontFixed.family == "M B" and .theme.fontFixed.size == 11' $XDG_CONFIG_HOME/qtengine/config.json
               jq -e '.bar.x == 1 and .appearance.font.headline.large.size == 24
                 and .appearance.font.headline.family == "F A" and .appearance.font.clock == "F A"
                 and .appearance.font.mono.family == "M B" and .appearance.font.scale == 1.1' $XDG_CONFIG_HOME/caelestia/shell.json

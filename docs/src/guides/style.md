@@ -23,8 +23,8 @@ Keys you leave out keep the repo's defaults.
 
 | Key | Where |
 |---|---|
-| `font` | waybar, mako, wlogout, swaylock, hyprlock, fcitx5's popup, the Vesktop themes, hyprqt6engine, caelestia's shell (every family but `mono`), GTK (`font-name`, `document-font-name`), KDE (`kdeglobals`), and fontconfig's `sans-serif` and `system-ui` |
-| `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, hyprqt6engine, GTK, KDE, and caelestia's shell, whose own scale becomes `fontSize / 10` |
+| `font` | waybar, mako, wlogout, swaylock, hyprlock, fcitx5's popup, the Vesktop themes, Spotify, Qt (qtengine's `config.json`), hyprqt6engine, caelestia's shell (every family but `mono`), GTK (`font-name`, `document-font-name`), KDE (`kdeglobals`), and fontconfig's `sans-serif` and `system-ui` |
+| `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, Qt, hyprqt6engine, GTK, KDE, Discord (its root size, in points, which its whole UI scales from), and caelestia's shell, whose own scale becomes `fontSize / 10` |
 | `fontMono` | kitty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
 | `fontMonoSize` | kitty |
 | `fontAntialias` | kitty, and every app drawing the two chosen fonts through fontconfig (Qt, the shell, Electron); GTK's `font-antialiasing` and KDE's `XftAntialias`, which are for all fonts |
@@ -42,8 +42,9 @@ that names no font of its own.
   `home/<role>/.config/term-colors/templates/` has `@font@` where the name
   goes, and the app's config path links to the render.
 - **Merged** where the file is another program's too: `hooks.d/fonts` sets
-  GTK's fonts with `gsettings` and rewrites only the font families in
-  caelestia's `shell.json`. `hooks.d/kdeglobals` merges KDE's font keys along
+  GTK's fonts with `gsettings`, Qt's in qtengine's `config.json` (which
+  caelestia rewrites with 12 pt on every scheme switch, before the hook runs),
+  and only the font keys in caelestia's `shell.json`. `hooks.d/kdeglobals` merges KDE's font keys along
   with its colour keys.
 - **Hyprland's Lua** reads `hypr-colours.lua`, rendered with the opacity keys.
 
@@ -56,5 +57,7 @@ change font.
 
 - **MangoHud** takes a path to a font file, not a family name. Its template
   keeps a fixed path.
-- **Spotify** (spicetify's caelestia theme) and **Zen** (caelestia-tab) set
-  their own fonts, from upstream themes this repo doesn't hold.
+- **Zen** (caelestia-tab) sets its own fonts.
+- **Spotify** gets the family, not the size, through the `hutao-settings.js`
+  extension, and only at its next start: `hooks.d/spicetify` re-applies
+  spicetify after a style change.

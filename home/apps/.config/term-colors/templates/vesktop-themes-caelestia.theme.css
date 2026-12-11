@@ -9,6 +9,10 @@
  * @authorLink https://www.refact0r.dev
 */
 @import url("https://refact0r.github.io/midnight-discord/build/midnight.css");
+/* style.json's fontSize: Discord sizes its whole UI in rem, from this root. */
+html {
+  font-size: @fontSize@pt !important;
+}
 body {
   /* font options */
   --font: "@font@";

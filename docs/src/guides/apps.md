@@ -27,8 +27,9 @@ Settings > Appearance.
 ## Spotify
 
 spicetify patches a copy of Spotify with caelestia's theme and the
-Marketplace app. A switch runs `~/.local/bin/spicetify-apply`, after the
-colours render; `~/.local/bin/spotify` starts the patched copy. It does
+Marketplace app, and its `hutao-settings.js` extension sets the style's
+font. A switch runs `~/.local/bin/spicetify-apply` after the colours render,
+and so does `hooks.d/spicetify` after a style change; `~/.local/bin/spotify` starts the patched copy. It does
 nothing before Spotify's first start. Restart Spotify after a switch to see a
 change.
 

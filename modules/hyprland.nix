@@ -33,18 +33,6 @@ let
       vendored = lib.importJSON ../data/caelestia-shell.json;
     in
     lib.recursiveUpdate vendored {
-      # This map replaces upstream's defaults. Preserve its game-mode options
-      # while keeping windows round inside the shell's frame.
-      utilities.gameMode.options = {
-        "animations:enabled" = 0;
-        "decoration:shadow:enabled" = 0;
-        "decoration:blur:enabled" = 0;
-        "general:gaps_in" = 0;
-        "general:gaps_out" = 0;
-        "general:border_size" = 1;
-        "decoration:rounding" = vendored.border.rounding;
-        "general:allow_tearing" = 1;
-      };
       # The families are style.json's, merged in by hooks.d/fonts.
       # The lock screen draws its clock at 7x headline.large; 32 overflows.
       appearance.font.headline.large.size = 24;

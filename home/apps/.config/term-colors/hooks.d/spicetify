@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The font is in a spicetify extension, so a style change needs a re-apply.
+# spicetify-apply does nothing when nothing it is built from changed.
+[[ -x $HOME/.local/bin/spicetify-apply ]] || exit 0
+"$HOME/.local/bin/spicetify-apply" >/dev/null

@@ -18,6 +18,7 @@ let
     ".config/vesktop/themes/caelestia.theme.css" = "vesktop-themes-caelestia.theme.css";
     ".config/vesktop/themes/DiscordPlus.theme.css" = "vesktop-themes-DiscordPlus.theme.css";
     ".config/heroic/themes/caelestia.css" = "heroic-caelestia.css";
+    ".config/spicetify/Extensions/hutao-settings.js" = "spicetify-hutao-settings.js";
     # Settings > Appearance.
     ".local/share/PrismLauncher/themes/caelestia/theme.json" = "prism-theme.json";
   };

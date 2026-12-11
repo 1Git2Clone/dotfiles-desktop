@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # After each render: style.json's fonts into the settings other programs own,
-# merged rather than linked. GTK's live in dconf; caelestia's shell.json is
-# also where its settings window saves, so only the font keys are rewritten.
+# merged rather than linked: GTK's in dconf, Qt's in qtengine's config.json
+# (caelestia's), and caelestia's shell.json, also where its settings window
+# saves. Only the font keys are rewritten.
 set -euo pipefail
 
 style=${2:-${XDG_STATE_HOME:-$HOME/.local/state}/term-colors/style.json}
@@ -18,6 +19,22 @@ if command -v gsettings >/dev/null && gsettings list-keys org.gnome.desktop.inte
   gsettings set org.gnome.desktop.interface monospace-font-name "$mono $size" || true
   # GTK 4 reads this rather than fontconfig's antialias.
   gsettings set org.gnome.desktop.interface font-antialiasing "$aa" || true
+fi
+
+# Qt's, through qtengine: caelestia rewrites this file on every scheme switch,
+# with 12 pt "Sans Serif", and this hook runs after it.
+qt=${XDG_CONFIG_HOME:-$HOME/.config}/qtengine/config.json
+if [[ -f $qt && ! -L $qt ]]; then
+  new=$(jq --arg f "$font" --arg m "$mono" --argjson size "$size" '
+    .theme.font.family = $f | .theme.font.size = $size
+    | .theme.fontFixed.family = $m | .theme.fontFixed.size = $size
+  ' "$qt")
+  if [[ $new != "$(jq . "$qt")" ]]; then
+    tmp=$(mktemp "$qt.XXXXXX")
+    printf '%s\n' "$new" >"$tmp"
+    chmod 644 "$tmp"
+    mv "$tmp" "$qt"
+  fi
 fi
 
 shell=${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/shell.json
