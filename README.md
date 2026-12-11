@@ -59,6 +59,8 @@ sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
 paru -S caelestia-shell caelestia-cli
 # the GTK 3 theme caelestia's GTK colours are written against
 sudo pacman -S adw-gtk-theme
+# the Qt side: caelestia writes qtengine's colours, Darkly is its style
+paru -S qtengine darkly
 # under the Hutao-Folders icons
 sudo pacman -S papirus-icon-theme
 # what Hyprland's autostart runs (each fails silently when missing)

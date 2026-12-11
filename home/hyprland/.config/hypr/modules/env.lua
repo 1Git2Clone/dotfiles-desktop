@@ -10,6 +10,9 @@ function M.setup(programs)
 
   hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
   hl.env("QT_QPA_PLATFORM", "wayland")
+  -- caelestia writes ~/.config/qtengine on every scheme switch; NixOS set
+  -- this system-wide, here only the Hyprland session does (qtengine, AUR).
+  hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
   hl.env("SDL_VIDEODRIVER", "wayland")
   hl.env("CLUTTER_BACKEND", "wayland")
   hl.env("MOZ_ENABLE_WAYLAND", "1")
