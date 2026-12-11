@@ -33,6 +33,7 @@
         "agents"
         "secrets"
         "kitty"
+        "ghostty"
       ];
 
       # dotfiles-term's roles plus these, in one home-manager generation:

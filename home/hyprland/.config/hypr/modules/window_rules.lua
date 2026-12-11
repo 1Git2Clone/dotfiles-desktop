@@ -84,7 +84,7 @@ hl.window_rule({
 
 hl.window_rule({
   name = "terminal",
-  match = { class = "^[Kk]itty$" },
+  match = { class = [[^([Kk]itty|com\.mitchellh\.ghostty)$]] },
   -- Focused, then unfocused. override: absolute, not times active_opacity.
   opacity = terminal_opacity,
 })

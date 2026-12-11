@@ -5,7 +5,9 @@ local xdg_data_dirs = home
   .. (os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share")
 
 return {
-  terminal = "kitty",
+  -- Super+Q: Ghostty draws a pixel font sharp; Super+Return keeps kitty.
+  terminal = "ghostty",
+  terminal_alt = "kitty",
   file_manager = "nautilus -w",
   menu = "export XDG_DATA_DIRS=" .. xdg_data_dirs .. " && wofi --show drun",
   xdg_data_dirs = xdg_data_dirs,

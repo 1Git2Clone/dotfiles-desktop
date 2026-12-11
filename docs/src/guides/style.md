@@ -25,11 +25,11 @@ Keys you leave out keep the repo's defaults.
 |---|---|
 | `font` | waybar, mako, wlogout, swaylock, hyprlock, fcitx5's popup, the Vesktop themes, Spotify, Qt (qtengine's `config.json`), hyprqt6engine, caelestia's shell (every family but `mono`), GTK (`font-name`, `document-font-name`), KDE (`kdeglobals`), and fontconfig's `sans-serif` and `system-ui` |
 | `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, Qt, hyprqt6engine, GTK, KDE, Discord (its root size, in points, which its whole UI scales from), and caelestia's shell, whose own scale becomes `fontSize / 10` |
-| `fontMono` | kitty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
-| `fontMonoSize` | kitty |
-| `fontAntialias` | kitty, and every app drawing the two chosen fonts through fontconfig (Qt, the shell, Electron); GTK's `font-antialiasing` and KDE's `XftAntialias`, which are for all fonts |
+| `fontMono` | kitty, Ghostty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
+| `fontMonoSize` | kitty and Ghostty |
+| `fontAntialias` | Ghostty (kitty always smooths), and every app drawing the two chosen fonts through fontconfig (Qt, the shell, Electron); GTK's `font-antialiasing` and KDE's `XftAntialias`, which are for all fonts |
 | `windowOpacity`, `windowOpacityInactive` | Hyprland's focused and unfocused windows |
-| `terminalOpacity`, `terminalOpacityInactive` | Hyprland's rule for kitty and the floating terminal |
+| `terminalOpacity`, `terminalOpacityInactive` | Hyprland's rule for kitty, Ghostty and the floating terminal |
 
 fontconfig's defaults, which dotfiles-term's kitty role writes, reach further
 than the list: Qt apps through qtengine,

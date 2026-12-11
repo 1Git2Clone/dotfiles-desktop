@@ -35,6 +35,13 @@ cmake --install build --prefix ~/.local
 `capture.lua` loads `~/.local/lib/libhyprcapture.so` when `HYPRCAPTURE_PLUGIN`
 doesn't name another.
 
+## Terminals
+
+Super+Q opens Ghostty and Super+Return opens kitty (`programs.lua`). Both come
+from dotfiles-term's roles with the same font and colours; only Ghostty can
+draw a pixel font unsmoothed (`fontAntialias: false`). Ctrl+Alt+T opens a
+floating kitty.
+
 ## Wallpaper
 
 hyprpaper and hyprlock show caelestia's current pick,

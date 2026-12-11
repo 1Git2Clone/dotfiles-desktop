@@ -26,7 +26,7 @@ terminal-only machines and servers.
 
 | Home | Roles | Switch |
 |---|---|---|
-| `workstation` | dotfiles-term's five, plus `apps`, `g502` and `assets` | `nix run .#switch` |
+| `workstation` | dotfiles-term's six, plus `apps`, `g502` and `assets` | `nix run .#switch` |
 | `hyprland` | the same, plus `hyprland` | `nix run .#switch-hyprland` |
 
 ## Changing the look
