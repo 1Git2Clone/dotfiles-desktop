@@ -3,12 +3,13 @@
 -- release, HYPRCAPTURE_HYPRLAND -- a reload can land in the previous release's
 -- running process. Unset: no plugin. Hyprland loads registered plugins after
 -- parsing, then parses again with their Lua API available.
+-- Or hyprpm loaded it (autostart.lua's `hyprpm reload`), the way on other
+-- distributions; its reload re-parses this with the plugin present.
 local plugin = os.getenv("HYPRCAPTURE_PLUGIN")
 local release = os.getenv("HYPRCAPTURE_HYPRLAND")
-if not plugin or (release and hl.version() ~= release) then
-  return
+if plugin and not (release and hl.version() ~= release) then
+  hl.plugin.load(plugin)
 end
-hl.plugin.load(plugin)
 if not hl.plugin.hyprcapture then
   return
 end

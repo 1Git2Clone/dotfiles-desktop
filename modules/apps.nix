@@ -5,6 +5,7 @@
 {
   config,
   lib,
+  pkgs,
   termFiles,
   ...
 }:
@@ -27,7 +28,24 @@ in
       termFiles.fromDir ../home/apps
       // lib.mapAttrs (_: name: {
         source = config.lib.file.mkOutOfStoreSymlink "${home}/.local/state/term-colors/${name}";
-      }) rendered;
+      }) rendered
+      // {
+        # spicetify-apply patches a copy of Spotify with these; caelestia's
+        # theme from the dots repo its spicetify colours are written for.
+        ".config/spicetify/CustomApps/marketplace".source = pkgs.fetchzip {
+          url = "https://github.com/spicetify/marketplace/releases/download/v1.0.11/marketplace.zip";
+          hash = "sha256-6bSL/Vo/GPAVDAO6G2fxYdiMVitG3Xxka0oD+HL0wBE=";
+        };
+        ".config/spicetify/Themes/caelestia/user.css".source = pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/caelestia-dots/caelestia/2d55cc3a845788682404f81c5cc1faeec97a553b/spicetify/Themes/caelestia/user.css";
+          hash = "sha256-qfIz6aPQf+W+kMhnWVe67q7JkQPM/kTNw1eLH2XdxJo=";
+        };
+      };
+
+    # A no-op without spicetify, or before Spotify's first start.
+    home.activation.spicetify = lib.hm.dag.entryAfter [ "termColors" ] ''
+      run "$HOME/.local/bin/spicetify-apply" || echo "spicetify-apply failed" >&2
+    '';
 
     term.requirements.optional = [
       "vesktop"
@@ -37,6 +55,7 @@ in
       "mangohud"
       "neovide"
       "umu-run"
+      "spicetify"
     ];
   };
 }

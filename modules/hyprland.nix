@@ -82,12 +82,14 @@ in
         source = config.lib.file.mkOutOfStoreSymlink "${home}/.local/state/term-colors/${name}";
       }) rendered
       // {
-        ".config/caelestia/shell.json".source = json "shell.json" shellJson;
         ".config/caelestia/cli.json".source = json "cli.json" cliJson;
       };
 
     # Written once, then the machine's or caelestia's own.
     term.seeds = {
+      # The shell saves its settings window's changes here, so it is written
+      # once and then the shell's own.
+      ".config/caelestia/shell.json" = json "shell.json" shellJson;
       # Per machine: edit it after the first switch.
       ".config/hypr/modules/monitors.lua" = ../home/hyprland/.config/hypr/modules/monitors.example.lua;
       # caelestia writes these, but after Hyprland first reads its config.

@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Spotify with spicetify, without touching the system's install: Spotify's
+# Apps is copied to ~/.local/share/spotify-spicetify and patched there, and
+# ~/.local/bin/spotify runs Spotify against that copy. caelestia's theme
+# (recoloured on every scheme switch), the marketplace and hutao-settings.
+#
+# Re-applies only when Spotify, spicetify or what it is built from changed.
+# Activation runs it; `spicetify-apply --force` re-applies regardless.
+set -euo pipefail
+
+command -v spicetify >/dev/null || exit 0
+src=
+for d in /opt/spotify /usr/share/spotify /usr/lib/spotify; do
+  [[ -f $d/Apps/xpui.spa ]] && { src=$d; break; }
+done
+[[ -n $src ]] || exit 0
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+data=${XDG_DATA_HOME:-$HOME/.local/share}/spotify-spicetify
+prefs=$config/spotify/prefs
+# spicetify reads Spotify's version from prefs, written at its first launch.
+[[ -f $prefs ]] || { echo "spicetify-apply: start Spotify once first" >&2; exit 0; }
+
+stamp=$({
+  sha256sum "$src/Apps/xpui.spa"
+  spicetify -v
+  cat "$config"/spicetify/Themes/caelestia/{user.css,theme.js} \
+    "$config"/spicetify/Extensions/hutao-settings.js
+  readlink -f "$config/spicetify/CustomApps/marketplace"
+} | sha256sum)
+[[ ${1:-} != --force && $(cat "$data/stamp" 2>/dev/null) == "$stamp" ]] && exit 0
+
+rm -rf "$data/Apps"
+mkdir -p "$data"
+cp -r --no-preserve=mode "$src/Apps" "$data/Apps"
+ln -sfn "$src/v8_context_snapshot.bin" "$data/v8_context_snapshot.bin"
+ln -sfn "$HOME/.local/bin/spotify" "$data/spotify" # for `spicetify restart`
+
+# caelestia writes color.ini on a scheme switch; until the first one, its
+# own applier writes it from the current scheme.
+theme=$config/spicetify/Themes/caelestia
+if [[ ! -e $theme/color.ini ]] && command -v caelestia >/dev/null; then
+  python3 -c '
+from caelestia.utils.scheme import get_scheme
+from caelestia.utils.theme import apply_spicetify
+s = get_scheme()
+apply_spicetify(s.colours, s.mode)
+' || true
+fi
+scheme=()
+[[ -e $theme/color.ini ]] && scheme=(color_scheme caelestia)
+
+spicetify -q config spotify_path "$data" prefs_path "$prefs" \
+  current_theme caelestia "${scheme[@]}" custom_apps marketplace \
+  extensions hutao-settings.js check_spicetify_update 0
+# -n: never kill a running Spotify; it picks this up on its next start.
+spicetify -q -n backup apply
+echo "$stamp" >"$data/stamp"

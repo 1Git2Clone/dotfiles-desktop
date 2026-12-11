@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Spotify against spicetify-apply's writable copy of its Apps, once there is
+# one, so spicetify never patches the system's install.
+apps=${XDG_DATA_HOME:-$HOME/.local/share}/spotify-spicetify/Apps
+args=()
+[[ -d $apps ]] && args=(--app-directory="$apps")
+# The system's spotify: the first one on PATH that isn't this script.
+while read -r s; do
+  [[ $s -ef $0 ]] || exec "$s" "${args[@]}" "$@"
+done < <(type -ap spotify)
+echo "spotify: not installed" >&2
+exit 127

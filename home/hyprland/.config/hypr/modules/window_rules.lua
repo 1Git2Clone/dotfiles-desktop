@@ -84,7 +84,7 @@ hl.window_rule({
 
 hl.window_rule({
   name = "browser",
-  match = { class = "^(floorp|firefox|zen|zen-beta|google-chrome)$" },
+  match = { class = [[^(floorp|firefox|zen|zen-beta|app\.zen_browser\.zen|google-chrome)$]] },
   -- override: a bare 1 multiplies active_opacity/inactive_opacity instead.
   opacity = "1 override 0.9 override",
 })
