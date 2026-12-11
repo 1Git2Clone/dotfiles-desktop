@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run caelestia's appliers (GTK, Qt, icon theme, user templates) on the current
+# scheme, without switching it: what a scheme switch does, minus the switch.
+# Autostart runs it, since a Plasma login rewrites the GTK and icon themes.
+exec python3 -c '
+from caelestia.utils.scheme import get_scheme
+from caelestia.utils.theme import apply_colours
+s = get_scheme()
+apply_colours(s.colours, s.mode)
+'

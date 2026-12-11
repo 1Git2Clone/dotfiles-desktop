@@ -57,6 +57,8 @@ sudo pacman -S solaar
 sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
   swaylock hyprlock hyprpaper fcitx5 cliphist wl-clipboard tesseract tesseract-data-eng libnotify
 paru -S caelestia-shell caelestia-cli
+# the GTK 3 theme caelestia's GTK colours are written against
+sudo pacman -S adw-gtk-theme
 # under the Hutao-Folders icons
 sudo pacman -S papirus-icon-theme
 # what Hyprland's autostart runs (each fails silently when missing)
@@ -94,6 +96,23 @@ hook re-renders everything and runs the `hooks.d` scripts:
 - `g502` repaints the mouse (below);
 - `vesktop` makes Vesktop re-read its themes;
 - dotfiles-term's own hooks repaint kitty and tmux.
+
+## caelestia
+
+The `hu-tao` scheme is in `data/caelestia-schemes`. caelestia lists schemes
+only from its own package directory, so installing it is a system step, again
+after a caelestia-cli or Python upgrade:
+
+```sh
+sudo cp -r data/caelestia-schemes/. "$(python3 -c 'import caelestia, os; print(os.path.join(os.path.dirname(caelestia.__file__), "data", "schemes"))')/"
+```
+
+`caelestia-reapply` runs caelestia's appliers (GTK colours and theme, Qt, the
+icon theme) on the current scheme without switching it. Hyprland runs it at
+every login, because a Plasma login rewrites the GTK and icon themes.
+
+The screenshot keys use the HyprCapture plugin when `HYPRCAPTURE_PLUGIN`
+loads one, and otherwise caelestia's own `screenshot` and `record`.
 
 ## Per machine
 

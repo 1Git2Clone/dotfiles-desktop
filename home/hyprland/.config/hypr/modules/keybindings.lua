@@ -4,13 +4,15 @@ local function exec(cmd)
   return hl.dsp.exec_cmd(cmd)
 end
 
-local function capture(action, mode)
+-- HyprCapture when the plugin is loaded (capture.lua), else caelestia's own
+-- grim/slurp capture, so a machine without the plugin still has screenshots.
+local function capture(action, mode, fallback)
   return function()
     local plugin = hl.plugin.hyprcapture
     if plugin then
       plugin[action](mode)
     else
-      hl.exec_cmd([[notify-send "Screenshots pending session restart" "Log out and back in when your work is saved to enable HyprCapture."]])
+      hl.exec_cmd(fallback)
     end
   end
 end
@@ -144,11 +146,11 @@ function M.setup(programs)
     firefox_emacs_bind("ALT + K", "CTRL", "K")
 
     hl.bind(main_mod .. " + F", hl.dsp.window.fullscreen())
-    hl.bind(main_mod .. " + s", capture("open_editor"))
-    hl.bind(main_mod .. " + SHIFT + s", capture("quick", "fullscreen"))
-    hl.bind("CTRL + ALT + s", capture("quick", "window"))
-    hl.bind("Print", capture("open_editor"))
-    hl.bind("ALT + Print", capture("record_toggle"))
+    hl.bind(main_mod .. " + s", capture("open_editor", nil, "caelestia screenshot -r -f"))
+    hl.bind(main_mod .. " + SHIFT + s", capture("quick", "fullscreen", "caelestia screenshot"))
+    hl.bind("CTRL + ALT + s", capture("quick", "window", "caelestia screenshot -r"))
+    hl.bind("Print", capture("open_editor", nil, "caelestia screenshot -r -f"))
+    hl.bind("ALT + Print", capture("record_toggle", nil, "caelestia record -s"))
     hl.bind(main_mod .. " + CTRL + V", exec("cliphist list | wofi -dmenu | cliphist decode | wl-copy"))
     hl.bind(main_mod .. " + CTRL + C", exec("cliphist-remove-entry.sh"))
     -- hl.bind("CTRL + ALT + C", exec("get-cursor-pos.sh"))

@@ -41,6 +41,8 @@ function M.setup(programs)
     hl.exec_cmd("solaar --window=hide")
 
     hl.exec_cmd("caelestia resizer -d")
+    -- Plasma rewrites the GTK theme and icon theme at its login; take them back.
+    hl.exec_cmd("caelestia-reapply")
     hl.exec_cmd(programs.shell)
 
     hl.exec_cmd("fcitx5")

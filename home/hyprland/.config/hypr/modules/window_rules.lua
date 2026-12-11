@@ -63,7 +63,6 @@ hl.window_rule({
   float = true,
   center = true,
   size = { "monitor_w*0.8", "monitor_h*0.8" },
-  opacity = "0.9",
 })
 
 hl.window_rule({
@@ -79,14 +78,15 @@ hl.window_rule({
 hl.window_rule({
   name = "terminal",
   match = { class = "^[Kk]itty$" },
-  opacity = "0.98",
+  -- Focused, then unfocused. override: absolute, not times active_opacity.
+  opacity = "0.9 override 0.8 override",
 })
 
 hl.window_rule({
   name = "browser",
   match = { class = "^(floorp|firefox|zen|zen-beta|google-chrome)$" },
   -- override: a bare 1 multiplies active_opacity/inactive_opacity instead.
-  opacity = "1 override",
+  opacity = "1 override 0.9 override",
 })
 
 hl.window_rule({
@@ -95,29 +95,11 @@ hl.window_rule({
   float = true,
   center = true,
   size = { "monitor_w*0.7", "monitor_h*0.7" },
-  opacity = "0.9",
-})
-
-hl.window_rule({
-  name = "spotify",
-  match = { class = "^[Ss]potify$" },
-  opacity = "0.95",
-})
-
-hl.window_rule({
-  name = "nautilus",
-  match = { class = [[org\.gnome\.Nautilus]] },
-  opacity = "0.9",
-})
-
-hl.window_rule({
-  name = "evolution",
-  match = { class = [[org\.gnome\.Evolution]] },
-  opacity = "0.95",
+  opacity = "0.9 override 0.8 override",
 })
 
 hl.window_rule({
   name = "fullscreen",
   match = { fullscreen = true },
-  opacity = "1",
+  opacity = "1 override",
 })
