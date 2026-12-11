@@ -1,0 +1,32 @@
+# Twin of .github/workflows/ci.yml; its presence keeps Forgejo from running
+# the GitHub file. Kept for when a Forgejo runner is up again: `nix-node` is
+# the runner label with both nix and node, which the checkout action needs.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, build and test
+    runs-on: nix-node
+    env:
+      # A prompt in a non-interactive container is a hang that burns the full
+      # job timeout; this turns it into an immediate, readable failure.
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: pre-commit
+        run: nix develop .#ci -c pre-commit run --all-files --show-diff-on-failure
+
+      - name: nix flake check
+        run: nix flake check --print-build-logs

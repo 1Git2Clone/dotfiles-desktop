@@ -1,0 +1,88 @@
+body.caelestia {
+  /* 2.22's base palette (styles/_colors.scss), which no built-in theme
+     overrides, so the tour and the brand-coloured widgets stay cyan
+     under every one of them. Upstream main derives these from the
+     accent instead. */
+  --brand-primary: @primary@;
+  --brand-primary-hover: @primaryFixedDim@;
+  --brand-secondary: @secondary@;
+  --brand-secondary-hover: @secondaryFixed@;
+  --brand-text-01: @primaryFixed@;
+  --brand-text-02: @primaryFixedDim@;
+  --brand-text-03: @primary@;
+  --brand-text-04: @tertiaryFixed@;
+  --brand-text-05: @tertiary@;
+  --neutral-01: @crust@;
+  --neutral-02: @mantle@;
+  --neutral-03: @surface0@;
+  --neutral-04: @overlay0@;
+  --neutral-05: @subtext0@;
+  --neutral-06: @subtext1@;
+  --neutral-07: @text@;
+  --neutral-08: @onSurface@;
+  --status-default: @subtext1@;
+  --status-default-hover: @subtext0@;
+  --status-success: @success@;
+  --status-success-hover: @green@;
+  --status-warning: @yellow@;
+  --status-warning-hover: @peach@;
+  --status-danger: @error@;
+  --status-danger-hover: @red@;
+  --status-info: @sky@;
+  --status-info-hover: @sapphire@;
+  --primary-active: @primaryFixed@;
+  --secondary-hover: @secondaryFixedDim@;
+  --secondary-active: @secondaryContainer@;
+  --base-06: @overlay2@;
+  --accent-02: rgba(@primaryContainer.rgb@, 0.36);
+  --gradient-01: linear-gradient(270.36deg, @tertiary@ 1.57%, @primary@ 96.46%);
+  --gradient-02: linear-gradient(270.36deg, @primary@ 1.57%, @tertiary@ 96.46%);
+
+  --on-panel: @text@;
+  --on-panel-muted: @subtext1@;
+  --ink-on-accent: @onPrimary@;
+
+  --accent: @primary@;
+  --accent-overlay: @primaryFixed@;
+  --navbar-accent: @tertiary@;
+  --background: @base@;
+  --body-background: @base@;
+  --background-darker: @mantle@;
+  --current-background: @base@;
+  --navbar-background: @mantle@;
+  --navbar-active-background: @surface1@;
+  --gradient-body-background: linear-gradient(
+    90deg,
+    var(--background-darker) -32px,
+    var(--body-background) 64px,
+    var(--body-background) 100%
+  );
+  --input-background: @surface0@;
+  --modal-background: var(--body-background);
+  --modal-border: @outlineVariant@;
+  --success: @success@;
+  --success-hover: @green@;
+  --primary: @primary@;
+  --primary-hover: @primaryFixedDim@;
+  --danger: @error@;
+  --text-log: @subtext0@;
+  --text-title: var(--on-panel);
+  --text-default: var(--on-panel);
+  --text-secondary: var(--on-panel-muted);
+  --text-tertiary: var(--ink-on-accent);
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--navbar-background);
+  --action-icon: @overlay2@;
+  --action-icon-hover: var(--accent-overlay);
+  --action-icon-active: var(--text-default);
+  --success-button: @success@;
+  --secondary-button: @secondary@;
+  --icons-background: @surface0@;
+}
+
+/* A literal cyan in 2.22's Tour.scss, !important, so only a more
+   specific !important reaches it. */
+body.caelestia .heroic-tour-highlight {
+  background: rgba(@primary.rgb@, 0.1) !important;
+}

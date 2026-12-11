@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# caelestia's theme.postHook (cli.json): runs after every scheme switch, with
+# the scheme in SCHEME_*. Recolours everything off the new scheme at once
+# (term-colors-apply and its hooks.d), and records the pick for a NixOS
+# checkout that builds from it, when one is set up.
+set -uo pipefail
+
+# Only rewrite a file whose content changed, so a re-applied scheme leaves
+# the checkout clean.
+put() {
+  local tmp
+  tmp=$(mktemp)
+  cat >"$tmp"
+  if cmp -s "$tmp" "$1"; then rm -f "$tmp"; else mv "$tmp" "$1"; fi
+}
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}
+# nixos-dotfiles writes its checkout's path here; elsewhere there is none.
+pointer=$state/hutao/flake-path
+if [[ -n ${SCHEME_NAME:-} && -r $pointer ]]; then
+  dir="$(cat "$pointer")/dotfiles/caelestia"
+  if [[ -d $dir ]]; then
+    wallpaper=$(basename "$(cat "$state/caelestia/wallpaper/path.txt" 2>/dev/null || true)")
+    jq -n --arg name "$SCHEME_NAME" --arg flavour "$SCHEME_FLAVOUR" \
+      --arg mode "$SCHEME_MODE" --arg variant "$SCHEME_VARIANT" \
+      --arg wallpaper "$wallpaper" \
+      '{$name, $flavour, $mode, $variant, $wallpaper}' | put "$dir/current.json"
+    if [[ $SCHEME_NAME == dynamic ]]; then
+      {
+        echo "# Written by caelestia-theme-hook whenever the dynamic scheme is applied."
+        jq -r 'keys_unsorted[] as $k | "\($k) \(.[$k])"' <<<"$SCHEME_COLOURS"
+      } | put "$dir/dynamic.txt"
+    fi
+  fi
+fi
+
+term-colors-apply --force || true
+
+# caelestia's spicetify applier wrote color.ini; refresh turns it into
+# colors.css. Only once spicetify has a Spotify to patch.
+if command -v spicetify >/dev/null && [[ -d ${XDG_DATA_HOME:-$HOME/.local/share}/spotify-spicetify/Apps/xpui ]]; then
+  spicetify -q refresh >/dev/null || true
+fi

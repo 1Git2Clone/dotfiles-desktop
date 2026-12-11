@@ -1,0 +1,19 @@
+{
+  "name": "Caelestia",
+  "widgets": "Darkly",
+  "colors": {
+    "Window": "@surface0@",
+    "WindowText": "@text@",
+    "Base": "@base@",
+    "AlternateBase": "@surface0@",
+    "ToolTipBase": "@surface2@",
+    "ToolTipText": "@text@",
+    "Text": "@text@",
+    "Button": "@surface1@",
+    "ButtonText": "@text@",
+    "BrightText": "@text@",
+    "Link": "@klink@",
+    "Highlight": "@primary@",
+    "HighlightedText": "@onPrimary@"
+  }
+}

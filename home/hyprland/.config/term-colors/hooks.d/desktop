@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# After each render: tell the running desktop. Best-effort each, since an app
+# that is not running has nothing to reload.
+pkill -USR2 -x waybar || true
+if command -v makoctl >/dev/null; then makoctl reload >/dev/null 2>&1 || true; fi
+# Every running Hyprland, found by socket: this also runs from activation and
+# the systemd path unit, where HYPRLAND_INSTANCE_SIGNATURE is not set.
+if command -v hyprctl >/dev/null; then
+  for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/hypr/*/.socket.sock; do
+    [[ -S $sock ]] || continue
+    sig=${sock%/.socket.sock}
+    hyprctl -i "${sig##*/}" reload >/dev/null || true
+  done
+fi

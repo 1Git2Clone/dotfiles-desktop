@@ -1,0 +1,58 @@
+# Also what CI runs, so the two cannot drift.
+#
+#   nix develop .#ci -c pre-commit install       # once, per clone
+#   nix develop .#ci -c pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # The Vesktop themes are upstream CSS, byte-identical; caelestia's is ours.
+      - id: trailing-whitespace
+        exclude: ^home/apps/\.config/vesktop/themes/(?!caelestia)
+      - id: end-of-file-fixer
+        exclude: ^home/apps/\.config/vesktop/themes/(?!caelestia)
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      # BasicBackground.theme.css's two backgrounds; nothing else may.
+      - id: check-added-large-files
+        exclude: ^home/apps/\.config/vesktop/themes/(Pink|Purple)HuTao\.png$
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: nixfmt
+        name: nixfmt
+        entry: nix develop .#ci -c nixfmt --check
+        language: system
+        files: \.nix$
+
+      - id: statix
+        name: statix
+        entry: nix develop .#ci -c statix check
+        language: system
+        files: \.nix$
+        pass_filenames: false
+
+      - id: deadnix
+        name: deadnix
+        entry: nix develop .#ci -c deadnix --fail
+        language: system
+        files: \.nix$
+
+      - id: shellcheck
+        name: shellcheck
+        entry: nix develop .#ci -c shellcheck -x
+        language: system
+        types_or: [bash, sh]
+
+      # A `--override-input git+file://...` left in the lock builds only here.
+      - id: lock-has-no-local-inputs
+        name: flake.lock has no local inputs
+        entry: "sh -c '! grep -nE \"git[+]file|.url.: .file:|.type.: .path.\" flake.lock'"
+        language: system
+        files: ^flake\.lock$
+        pass_filenames: false

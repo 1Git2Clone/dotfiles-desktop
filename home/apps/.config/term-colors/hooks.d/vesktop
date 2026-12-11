@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Vencord re-reads its themes on an event in their directory; the render lands
+# behind the links, outside it.
+touch -ch "${XDG_CONFIG_HOME:-$HOME/.config}"/vesktop/themes/*.theme.css 2>/dev/null || true
