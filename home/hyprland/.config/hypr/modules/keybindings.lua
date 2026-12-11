@@ -61,7 +61,7 @@ function M.setup(programs)
 
   hl.define_submap("global", function()
     hl.bind(main_mod .. " + Q", exec(programs.terminal))
-    hl.bind(main_mod .. " + Return", exec(programs.terminal_alt))
+    hl.bind(main_mod .. " + Return", exec(programs.terminal))
     hl.bind(main_mod .. " + SHIFT + C", hl.dsp.window.close())
     hl.bind(main_mod .. " + M", exec("wlogout --protocol layer-shell"))
     hl.bind(main_mod .. " + E", exec(file_manager_from_clipboard))
