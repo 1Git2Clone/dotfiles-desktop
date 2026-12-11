@@ -27,6 +27,7 @@ Keys you leave out keep the repo's defaults.
 | `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, hyprqt6engine, GTK, KDE, and caelestia's shell, whose own scale becomes `fontSize / 10` |
 | `fontMono` | kitty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
 | `fontMonoSize` | kitty |
+| `fontAntialias` | fontconfig (Qt, the shell, Electron apps and most others), GTK's `font-antialiasing`, KDE's `XftAntialias` |
 | `windowOpacity`, `windowOpacityInactive` | Hyprland's focused and unfocused windows |
 | `terminalOpacity`, `terminalOpacityInactive` | Hyprland's rule for kitty and the floating terminal |
 

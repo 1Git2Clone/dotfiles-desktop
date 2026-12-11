@@ -9,12 +9,15 @@ style=${2:-${XDG_STATE_HOME:-$HOME/.local/state}/term-colors/style.json}
 font=$(jq -r .font "$style")
 mono=$(jq -r .fontMono "$style")
 size=$(jq -r .fontSize "$style")
+aa=$(jq -r 'if .fontAntialias == false then "none" else "grayscale" end' "$style")
 [[ $font != null && $mono != null && $size != null ]] || exit 0
 
 if command -v gsettings >/dev/null && gsettings list-keys org.gnome.desktop.interface >/dev/null 2>&1; then
   gsettings set org.gnome.desktop.interface font-name "$font $size" || true
   gsettings set org.gnome.desktop.interface document-font-name "$font $size" || true
   gsettings set org.gnome.desktop.interface monospace-font-name "$mono $size" || true
+  # GTK 4 reads this rather than fontconfig's antialias.
+  gsettings set org.gnome.desktop.interface font-antialiasing "$aa" || true
 fi
 
 shell=${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/shell.json

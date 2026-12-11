@@ -4,6 +4,7 @@ font=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 menuFont=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 toolBarFont=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 smallestReadableFont=@font@,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+XftAntialias=@fontAntialias@
 fixed=@fontMono@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 [Colors:View]
 BackgroundNormal=@base.rgb@
