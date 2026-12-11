@@ -1,7 +1,7 @@
 # Desktop apps' own config and themes, for any desktop: Discord (Vesktop),
 # qBittorrent, Heroic, Prism, MangoHud, Neovide, and the hand-written game
-# launchers. The themes are term-colors templates; Heroic's and Prism's are
-# picked once in each app's settings.
+# launchers. The themes are term-colors templates; Heroic's is picked on
+# switch, Prism's once in its settings.
 {
   config,
   lib,
@@ -16,7 +16,6 @@ let
     ".config/MangoHud/MangoHud.conf" = "MangoHud-MangoHud.conf";
     ".config/vesktop/themes/BasicBackground.theme.css" = "vesktop-themes-BasicBackground.theme.css";
     ".config/vesktop/themes/caelestia.theme.css" = "vesktop-themes-caelestia.theme.css";
-    # Settings > General > Custom Themes Path: ~/.config/heroic/themes.
     ".config/heroic/themes/caelestia.css" = "heroic-caelestia.css";
     # Settings > Appearance.
     ".local/share/PrismLauncher/themes/caelestia/theme.json" = "prism-theme.json";
@@ -45,6 +44,23 @@ in
     # A no-op without spicetify, or before Spotify's first start.
     home.activation.spicetify = lib.hm.dag.entryAfter [ "termColors" ] ''
       run "$HOME/.local/bin/spicetify-apply" || echo "spicetify-apply failed" >&2
+    '';
+
+    # Points Heroic at the themes folder and picks caelestia (the file name,
+    # not the class), unless already chosen. Heroic rewrites both files while
+    # it runs, and creates them on its first start.
+    home.activation.heroicTheme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      heroic="$HOME/.config/heroic"
+      if [ -f "$heroic/config.json" ] && [ -f "$heroic/store/config.json" ] \
+        && ! ${pkgs.procps}/bin/pgrep -f heroic-games-launcher/app.asar >/dev/null; then
+        set_json() {
+          tmp="$1.tmp"
+          ${pkgs.jq}/bin/jq "$2" "$1" > "$tmp" && mv "$tmp" "$1" || rm -f "$tmp"
+        }
+        set_json "$heroic/config.json" \
+          '.defaultSettings.customThemesPath |= (if (. // "") == "" then "'"$heroic"'/themes" else . end)'
+        set_json "$heroic/store/config.json" '.theme //= "caelestia.css"'
+      fi
     '';
 
     term.requirements.optional = [
