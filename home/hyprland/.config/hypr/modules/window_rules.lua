@@ -87,6 +87,8 @@ hl.window_rule({
   match = { class = [[^([Kk]itty|com\.mitchellh\.ghostty)$]] },
   -- Focused, then unfocused. override: absolute, not times active_opacity.
   opacity = terminal_opacity,
+  -- The wallpaper through a terminal stays sharp.
+  no_blur = true,
 })
 
 hl.window_rule({
@@ -103,6 +105,7 @@ hl.window_rule({
   center = true,
   size = { "monitor_w*0.7", "monitor_h*0.7" },
   opacity = terminal_opacity,
+  no_blur = true,
 })
 
 hl.window_rule({

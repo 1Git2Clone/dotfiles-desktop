@@ -37,10 +37,11 @@ doesn't name another.
 
 ## Terminals
 
-Super+Q and Super+Return open kitty (`programs.lua`), and Ctrl+Alt+T a
-floating one. dotfiles-term's Ghostty role is installed beside it with the
-same font and colours, unbound: only Ghostty can draw a pixel font unsmoothed
-(`fontAntialias: false`), but its padding lifts tmux's status bar.
+Super+Q opens Ghostty, Super+Return kitty (`programs.lua`), and Ctrl+Alt+T a
+floating kitty. Both come from dotfiles-term's roles with the same font and
+colours, and neither blurs what shows through it. Neovim and tmux's status
+bar leave their background unpainted, since Ghostty draws a painted one as a
+second translucent layer, darker than the window.
 
 ## Wallpaper
 
