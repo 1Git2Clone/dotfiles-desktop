@@ -21,8 +21,7 @@ let
     ".config/waybar/style.css" = "waybar-style.css";
     ".config/wlogout/style.css" = "wlogout-style.css";
     ".config/wofi/style.css" = "wofi-style.css";
-    # KColorScheme reads only this, so Kirigami/QtQuick apps follow the scheme.
-    ".config/kdeglobals" = "kdeglobals";
+    # kdeglobals is merged, not linked: hooks.d/kdeglobals.
   };
 
   shellJson =

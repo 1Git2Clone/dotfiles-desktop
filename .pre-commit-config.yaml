@@ -12,7 +12,9 @@ repos:
       - id: end-of-file-fixer
         exclude: ^home/apps/\.config/vesktop/themes/(?!caelestia)
       - id: check-merge-conflict
+      # Solaar's files carry its own tags (!LEDEffectSetting), which need Solaar.
       - id: check-yaml
+        exclude: ^data/(solaar-config|g502-profile)\.yaml$
       - id: check-json
       - id: check-toml
       # BasicBackground.theme.css's two backgrounds; nothing else may.

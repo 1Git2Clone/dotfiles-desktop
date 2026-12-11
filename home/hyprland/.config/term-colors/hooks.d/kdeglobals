@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# After each render, while a Hyprland session runs: write the rendered colour
+# keys into KDE's kdeglobals, so Qt/Kirigami apps follow the scheme there.
+#
+# Merged key by key, never linked: kdeglobals is also KDE Plasma's main
+# settings file (fonts, theme, shortcuts, even in [General] next to
+# ColorScheme). Only from Hyprland, because both sessions read the file: in
+# Plasma, Plasma's own scheme stays in charge.
+set -euo pipefail
+
+rendered=${XDG_STATE_HOME:-$HOME/.local/state}/term-colors/kdeglobals
+target=${XDG_CONFIG_HOME:-$HOME/.config}/kdeglobals
+[[ -r $rendered ]] || exit 0
+
+hyprland=
+for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/hypr/*/.socket.sock; do
+  [[ -S $sock ]] && hyprland=1
+done
+[[ -n $hyprland ]] || exit 0
+
+# A link left by an earlier version of this repo points into the store.
+[[ -L $target ]] && rm "$target"
+[[ -e $target ]] || : >"$target"
+
+new=$(awk '
+  # First file, the rendered one: every key it sets, by group, in order.
+  FNR == NR {
+    if (/^\[/) { g = $0; if (!(g in groups)) { groups[g] = 1; gorder[++ng] = g } ; next }
+    i = index($0, "="); if (!i) next
+    k = substr($0, 1, i - 1)
+    if (!((g, k) in val)) korder[g, ++nk[g]] = k
+    val[g, k] = $0
+    next
+  }
+  # Keys of group g the target has not had yet.
+  function flush(g,   j, k) {
+    for (j = 1; j <= nk[g]; j++) {
+      k = korder[g, j]
+      if (!((g, k) in done)) { print val[g, k]; done[g, k] = 1 }
+    }
+  }
+  /^\[/ { flush(cur); cur = $0; seen[cur] = 1; print; next }
+  {
+    i = index($0, "=")
+    if (i) {
+      k = substr($0, 1, i - 1)
+      if ((cur, k) in val) { print val[cur, k]; done[cur, k] = 1; next }
+    }
+    print
+  }
+  END {
+    flush(cur)
+    for (j = 1; j <= ng; j++) {
+      g = gorder[j]
+      if (!(g in seen)) { print ""; print g; flush(g) }
+    }
+  }
+' "$rendered" "$target")
+
+[[ $new == "$(cat "$target")" ]] && exit 0
+tmp=$(mktemp "$target.XXXXXX")
+printf '%s\n' "$new" >"$tmp"
+chmod 600 "$tmp"
+mv "$tmp" "$target"
+
+# Running KDE apps re-read their palette on this signal.
+if command -v dbus-send >/dev/null; then
+  dbus-send --session --type=signal /KGlobalSettings \
+    org.kde.KGlobalSettings.notifyChange int32:0 int32:0 2>/dev/null || true
+fi

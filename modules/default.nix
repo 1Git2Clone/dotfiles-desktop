@@ -5,14 +5,22 @@
   imports = [
     ./hyprland.nix
     ./apps.nix
+    ./g502.nix
   ];
 
-  options.term.roles = lib.genAttrs [ "hyprland" "apps" ] (
-    name:
-    lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Whether this machine gets the ${name} role.";
-    }
-  );
+  options.term.roles =
+    lib.genAttrs
+      [
+        "hyprland"
+        "apps"
+        "g502"
+      ]
+      (
+        name:
+        lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Whether this machine gets the ${name} role.";
+        }
+      );
 }

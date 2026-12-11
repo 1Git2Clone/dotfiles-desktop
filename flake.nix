@@ -45,11 +45,15 @@
 
       homes = {
         # The apps' config on any desktop (KDE here, today).
-        workstation = mkHome [ "apps" ];
+        workstation = mkHome [
+          "apps"
+          "g502"
+        ];
         # A Hyprland + caelestia session as well.
         hyprland = mkHome [
           "hyprland"
           "apps"
+          "g502"
         ];
       };
 
@@ -103,6 +107,56 @@
               bash ${dotfiles-term}/home/base/.local/bin/term-colors-apply --force 2>err
               if [ -s err ]; then cat err; exit 1; fi
               ! grep -rnE '@[A-Za-z0-9_]+(\.(hex|rgb))?@' $XDG_STATE_HOME/term-colors
+              touch $out
+            '';
+
+        # The two hooks that edit files they do not own, against fixtures.
+        hooks =
+          pkgs.runCommand "dotfiles-desktop-hooks"
+            {
+              nativeBuildInputs = [
+                pkgs.jq
+                pkgs.gawk
+                pkgs.procps
+                pkgs.python3
+              ];
+            }
+            ''
+              export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config XDG_STATE_HOME=$TMPDIR/state XDG_RUNTIME_DIR=$TMPDIR/run
+              mkdir -p $XDG_CONFIG_HOME/solaar $XDG_STATE_HOME/term-colors $XDG_RUNTIME_DIR/hypr/sig
+              palette=${dotfiles-term}/palette/scheme.json
+
+              # g502: the G502's block gets 8 colours and LED control; another
+              # device's block is left alone; a second run changes nothing.
+              printf -- '- 1.1.20\n- _NAME: G502 X PLUS\n  per-key-lighting: {1: 0}\n  rgb_control: false\n- _NAME: Other Keyboard\n  per-key-lighting: {1: 0}\n  rgb_control: false\n' \
+                > $XDG_CONFIG_HOME/solaar/config.yaml
+              bash ${self}/home/g502/.config/term-colors/hooks.d/g502 $palette
+              awk '/^- _NAME: G502/,/^- _NAME: Other/' $XDG_CONFIG_HOME/solaar/config.yaml > g502
+              grep -qE '^  per-key-lighting: \{1: [0-9]+(, [0-9]: [0-9]+){7}\}$' g502
+              grep -qx '  rgb_control: true' g502
+              awk '/^- _NAME: Other/,0' $XDG_CONFIG_HOME/solaar/config.yaml | grep -qx '  per-key-lighting: {1: 0}'
+              cp $XDG_CONFIG_HOME/solaar/config.yaml once
+              bash ${self}/home/g502/.config/term-colors/hooks.d/g502 $palette
+              cmp once $XDG_CONFIG_HOME/solaar/config.yaml
+
+              # kdeglobals: untouched with no Hyprland running; with one, the
+              # colour keys merged in and every other key kept.
+              printf '[General]\nfont=Sans,10\nColorScheme=Breeze\n\n[KDE]\nLookAndFeelPackage=x\n\n[Colors:View]\nBackgroundNormal=1,2,3\nOther=4,5,6\n' > $XDG_CONFIG_HOME/kdeglobals
+              printf '[General]\nColorScheme=hu-tao\n[Colors:View]\nBackgroundNormal=7,8,9\n[Colors:Window]\nBackgroundNormal=10,11,12\n' > $XDG_STATE_HOME/term-colors/kdeglobals
+              cp $XDG_CONFIG_HOME/kdeglobals plasma
+              bash ${self}/home/hyprland/.config/term-colors/hooks.d/kdeglobals $palette
+              cmp plasma $XDG_CONFIG_HOME/kdeglobals
+              python3 -c 'import socket,sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' $XDG_RUNTIME_DIR/hypr/sig/.socket.sock
+              bash ${self}/home/hyprland/.config/term-colors/hooks.d/kdeglobals $palette
+              k=$XDG_CONFIG_HOME/kdeglobals
+              grep -qx 'font=Sans,10' $k
+              grep -qx 'LookAndFeelPackage=x' $k
+              grep -qx 'ColorScheme=hu-tao' $k
+              ! grep -qx 'ColorScheme=Breeze' $k
+              grep -qx 'BackgroundNormal=7,8,9' $k
+              grep -qx 'Other=4,5,6' $k
+              grep -qx '\[Colors:Window\]' $k
+              grep -qx 'BackgroundNormal=10,11,12' $k
               touch $out
             '';
 

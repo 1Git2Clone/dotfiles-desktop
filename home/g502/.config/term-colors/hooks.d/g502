@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# After each render: the G502 X Plus's lighting follows the palette, primary on
+# the left of the strip to tertiary on the right.
+#
+# Solaar holds the colours (the mouse forgets them when Solaar exits) in
+# ~/.config/solaar/config.yaml, and applies them only when it starts: its CLI
+# cannot reach the mouse over the cable. So this rewrites that file and, if
+# Solaar is running, restarts it. Nothing changes unless the colours do.
+#
+# The zones are not in order. Left to right along the strip they are 3 4 8 6 7
+# 5; on the right, 2 sits above and 1 below.
+set -euo pipefail
+
+scheme=$1
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/solaar/config.yaml
+[[ -f $conf ]] || exit 0
+
+# An LED's channels are linear light and a screen's hex is gamma-encoded, so
+# the palette's colours as-is come out washed white. 1.8 matches them by eye;
+# 0.75 is brightness.
+gamma=1.8
+brightness=0.75
+
+colours=$(jq -r --argjson g "$gamma" --argjson b "$brightness" '
+  def rgb: [.[0:2], .[2:4], .[4:6]]
+    | map(ascii_downcase | explode | map(if . >= 97 then . - 87 else . - 48 end) | .[0] * 16 + .[1]);
+  def mix($p; $t; $f): [range(3) as $i | $p[$i] + ($t[$i] - $p[$i]) * $f];
+  def led: map(pow(. / 255; $g) * 255 * $b | round) | .[0] * 65536 + .[1] * 256 + .[2];
+  (.colours.primary | rgb) as $p | (.colours.tertiary | rgb) as $t
+  | ([3, 4, 8, 6, 7, 5] | to_entries
+     | map({key: (.value | tostring), value: (mix($p; $t; .key / 5) | led)}) | from_entries)
+    + {"1": (mix($p; $t; 0) | led), "2": (mix($p; $t; 1) | led)}
+  | . as $z
+  | "{" + ([range(1; 9) | tostring as $k | "\($k): \($z[$k])"] | join(", ")) + "}"
+' "$scheme")
+
+# Only inside the G502's block: Solaar keeps one per device.
+edit() {
+  awk -v colours="$colours" '
+    /^- / { in_g502 = ($0 ~ /^- _NAME: G502 X PLUS$/) }
+    in_g502 && /^  per-key-lighting: / { print "  per-key-lighting: " colours; next }
+    in_g502 && /^  rgb_control: / { print "  rgb_control: true"; next }
+    { print }
+  ' "$conf"
+}
+new=$(edit)
+[[ $new == "$(cat "$conf")" ]] && exit 0
+
+# Solaar writes this file from memory, so it is stopped before the edit.
+pid=$(pgrep -x solaar | head -n1 || true)
+envs=()
+if [[ -n $pid ]]; then
+  # Its environment, to start it again in the same session: this also runs
+  # from activation and the systemd path unit, which have no display.
+  mapfile -d '' envs <"/proc/$pid/environ"
+  kill "$pid"
+  for _ in {1..50}; do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+fi
+
+tmp=$(mktemp "$conf.XXXXXX")
+printf '%s\n' "$new" >"$tmp"
+chmod 600 "$tmp"
+mv "$tmp" "$conf"
+
+if [[ -n $pid ]]; then
+  # A unit of its own: the path unit's cgroup ends, with whatever it started,
+  # when the render does.
+  if command -v systemd-run >/dev/null; then
+    systemd-run --user --collect --quiet -- env -i "${envs[@]}" solaar --window=hide
+  else
+    env -i "${envs[@]}" setsid -f solaar --window=hide >/dev/null 2>&1
+  fi
+fi

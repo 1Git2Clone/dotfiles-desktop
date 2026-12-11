@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Solaar
+Comment=Holds the mouse's colours, which go dark when Solaar exits
+Exec=solaar --window=hide
+Icon=solaar
+NotShowIn=Hyprland;
+X-KDE-autostart-phase=2

@@ -1,0 +1,27 @@
+- 1.1.20
+- _NAME: G502 X PLUS
+  _absent: [hi-res-scroll, lowres-scroll-mode, scroll-ratchet, scroll-ratchet-torque, smart-shift, thumb-scroll-invert, thumb-scroll-mode, report_rate_extended,
+    pointer_speed, dpi_extended, speed-change, backlight, backlight_level, backlight_duration_hands_out, backlight_duration_hands_in, backlight_duration_powered,
+    backlight-timed, led_control, led_zone_, brightness_control, fn-swap, reprogrammable-keys, persistent-remappable-keys, divert-keys, disable-keyboard-keys,
+    force-sensing, crown-smooth, divert-crown, divert-gkeys, m-key-leds, mr-key-led, multiplatform, change-host, gesture2-gestures, gesture2-divert, gesture2-params,
+    analog-button-tuning, haptic-level, haptic-play, sidetone, equalizer, adc_power_management, headset-eco-mode, headset-do-not-disturb, headset-mic-mute,
+    headset-mic-snr, headset-ai-nr, headset-ai-nr-level, headset-sidetone, headset-mic-gain, headset-mix-balance, headset-auto-sleep, headset-onboard-eq,
+    headset-eq-active-preset, headset-advanced-eq, headset_led_control, headset-onboard-effect, headset_per_zone_lighting, headset-signature-startup, headset-signature-shutdown,
+    headset-signature-passive, logivoice-nr-state, logivoice-ng-state, logivoice-comp-state, logivoice-deesser-state, logivoice-depopper-state, logivoice-limiter-state,
+    logivoice-hpf-state, rgb_shutdown_animation]
+  _modelId: 4099C0950000
+  _sensitive: {rgb_control: false, rgb_zone_1: true}
+  _unitId: 0F4D8B52
+  dpi: 1600
+  hires-scroll-mode: false
+  hires-smooth-invert: false
+  hires-smooth-resolution: false
+  onboard_profiles: 2
+  per-key-lighting: {1: 10823977, 2: 12018016, 3: 10823977, 4: 11088434, 5: 12018016, 6: 11552839, 7: 11818067, 8: 11287868}
+  report_rate: 1
+  rgb_control: true
+  rgb_idle_effect: !LEDEffectSetting {ID: 128, intensity: 50}
+  rgb_idle_timeout: 60
+  rgb_sleep_timeout: 300
+  rgb_startup_animation: !RgbBootEffect {ID: 1, color1: 0x000000, color2: 0x000000}
+  rgb_zone_1: !LEDEffectSetting {ID: 1, color: 0x000000, direction: 0, intensity: 0, period: 1000, saturation: 0, speed: 0}

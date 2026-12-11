@@ -19,12 +19,13 @@ stay for terminal-only machines and servers.
 
 | Role | What it adds |
 |---|---|
-| `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, `kdeglobals` (so Kirigami apps follow the scheme), and `screenshot-ocr` |
+| `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours in `kdeglobals` (so Kirigami apps follow it), and `screenshot-ocr` |
 | `apps` | Vesktop themes, qBittorrent themes, Heroic and Prism themes, MangoHud, Neovide, and the game launchers (`~/Games/umu`, `.desktop` entries) |
+| `g502` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart |
 
 | Home | Roles | Switch |
 |---|---|---|
-| `workstation` | dotfiles-term's five, plus `apps` | `nix run .#switch` |
+| `workstation` | dotfiles-term's five, plus `apps` and `g502` | `nix run .#switch` |
 | `hyprland` | the same, plus `hyprland` | `nix run .#switch-hyprland` |
 
 Both switches are dotfiles-term's: they check requirements, list the files
@@ -48,17 +49,20 @@ The only package names maintained:
 
 ```sh
 # apps
-sudo pacman -S qbittorrent heroic-games-launcher-bin prismlauncher mangohud neovide umu-launcher vesktop-bin
+sudo pacman -S nautilus qbittorrent heroic-games-launcher prismlauncher mangohud neovide umu-launcher vesktop-bin
+# g502
+sudo pacman -S solaar
 # hyprland
 sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
   swaylock hyprlock hyprpaper fcitx5 cliphist wl-clipboard tesseract tesseract-data-eng libnotify
 paru -S caelestia-shell caelestia-cli
 # what Hyprland's autostart runs (each fails silently when missing)
-sudo pacman -S gnome-keyring polkit-gnome gammastep bluez-utils solaar trash-cli
+sudo pacman -S gnome-keyring polkit-gnome gammastep bluez-utils trash-cli
 ```
 
-On plain Arch, `wlogout`, `heroic-games-launcher-bin`, `umu-launcher` and
-`vesktop-bin` come from the AUR; CachyOS has them in its repos.
+On plain Arch, `wlogout`, `heroic-games-launcher`, `umu-launcher` and
+`vesktop-bin` come from the AUR (Heroic as `heroic-games-launcher-bin`);
+CachyOS has them in its repos.
 
 ## Colours
 
@@ -80,6 +84,11 @@ A caelestia scheme switch runs `caelestia-theme-hook` (its `postHook`). The
 hook re-renders everything and runs the `hooks.d` scripts:
 
 - `desktop` reloads waybar, mako and every running Hyprland;
+- `kdeglobals` writes the colour keys into KDE's `kdeglobals`, only while a
+  Hyprland session runs. It merges key by key and never links the file, since
+  Plasma keeps its fonts, theme and shortcuts there too, and in Plasma
+  Plasma's own scheme stays in charge;
+- `g502` repaints the mouse (below);
 - `vesktop` makes Vesktop re-read its themes;
 - dotfiles-term's own hooks repaint kitty and tmux.
 
@@ -94,6 +103,35 @@ the Hyprland release the plugin was built against.
 
 Wallpapers aren't in this repo. hyprpaper and hyprlock show caelestia's
 current pick, `~/.local/state/caelestia/wallpaper/current`.
+
+## The G502 X Plus
+
+Solaar holds the mouse's colours, and the lights go dark when it exits, so it
+starts with the session: from `autostart.lua` in Hyprland, from an XDG
+autostart entry in Plasma. `~/.config/solaar/config.yaml` is seeded once from
+`data/solaar-config.yaml`, then it's Solaar's.
+
+The `g502` hook paints the strip from the palette's primary on the left to its
+tertiary on the right, so a scheme switch recolours the mouse too. It edits
+Solaar's config and restarts Solaar, because Solaar's CLI can't reach the mouse
+over the cable. It changes nothing when the colours are already right.
+
+- **Zones:** along the strip, left to right, they are 3 4 8 6 7 5. On the
+  right, 2 sits above and 1 below.
+- **Gamma 1.8 and 75% brightness:** an LED's channels are linear light, so a
+  screen's hex values come out washed white without the gamma.
+
+The button remaps live on the mouse, in an onboard profile. To load them once:
+
+```sh
+solaar profiles G502 data/g502-profile.yaml
+```
+
+Then pick Profile 1 under Onboard Profiles in Solaar.
+
+On Plasma, OpenRGB fights Solaar for the mouse and leaves it dark. If OpenRGB
+is installed, untick the Logitech devices in its settings, and don't run its
+server at boot.
 
 ## Not here
 
