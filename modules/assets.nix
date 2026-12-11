@@ -1,5 +1,6 @@
 # Someone else's art, from the private dotfiles-assets repo: caelestia's
-# wallpapers, the cursor themes and the Hutao-Folders icon theme. Nix converts
+# wallpapers, the cursor themes, the Hutao-Folders icon theme and the game
+# launchers' icons. Nix converts
 # the Windows packs once (pkgs/); the results are linked like any other file,
 # and nothing is installed.
 #
@@ -48,9 +49,24 @@ let
       ".local/share/icons/${package.themeName}".source = "${package}/share/icons/${package.themeName}";
     }
   );
+
+  # The game launchers' icons (apps role), under the exact Icon= name, where
+  # plain hicolor lookup finds them in any toolkit.
+  appIcons = lib.optionalAttrs (exists "app-icons") (
+    lib.mapAttrs'
+      (name: _: {
+        name = ".local/share/icons/hicolor/scalable/apps/${name}";
+        value.source = root + "/app-icons/${name}";
+      })
+      (
+        lib.filterAttrs (
+          name: type: type == "regular" && (lib.hasSuffix ".svg" name || lib.hasSuffix ".png" name)
+        ) (builtins.readDir (root + "/app-icons"))
+      )
+  );
 in
 {
   config = lib.mkIf config.term.roles.assets {
-    term.files = wallpapers // cursors // icons;
+    term.files = wallpapers // cursors // icons // appIcons;
   };
 }

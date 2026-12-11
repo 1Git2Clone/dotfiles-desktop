@@ -22,7 +22,7 @@ stay for terminal-only machines and servers.
 | `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours in `kdeglobals` (so Kirigami apps follow it), and `screenshot-ocr` |
 | `apps` | Vesktop themes, qBittorrent themes, Heroic and Prism themes, MangoHud, Neovide, and the game launchers (`~/Games/umu`, `.desktop` entries) |
 | `g502` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart |
-| `assets` | caelestia's wallpapers, the cursor themes and the Hutao-Folders icon theme, from the private [dotfiles-assets](https://git.hu-tao.dev/hutao/dotfiles-assets) |
+| `assets` | caelestia's wallpapers, the cursor themes, the Hutao-Folders icon theme and the game launchers' icons, from the private [dotfiles-assets](https://git.hu-tao.dev/hutao/dotfiles-assets) |
 
 | Home | Roles | Switch |
 |---|---|---|
@@ -50,7 +50,7 @@ The only package names maintained:
 
 ```sh
 # apps
-sudo pacman -S nautilus qbittorrent heroic-games-launcher prismlauncher mangohud neovide umu-launcher vesktop-bin
+sudo pacman -S nautilus thunar qbittorrent heroic-games-launcher prismlauncher mangohud neovide umu-launcher vesktop-bin
 # g502
 sudo pacman -S solaar
 # hyprland
@@ -120,6 +120,9 @@ the private dotfiles-assets repo, this flake's second input:
   Plasma you pick it once in System Settings.
 - **Folder icons:** Hutao-Folders, built from a Windows `.ico` pack. It's
   caelestia's `iconTheme`, and Papirus-Dark covers every icon it doesn't draw.
+- **Game icons:** for the `apps` role's game launchers, linked into
+  `~/.local/share/icons/hicolor` under each launcher's `Icon=` name. They're
+  placeholders until there's real art: swap a file in dotfiles-assets.
 
 Nix converts the packs once; nothing is installed. After a push to
 dotfiles-assets, `nix flake update dotfiles-assets` picks it up.
