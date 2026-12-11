@@ -79,14 +79,14 @@ hl.window_rule({
   name = "terminal",
   match = { class = "^[Kk]itty$" },
   -- Focused, then unfocused. override: absolute, not times active_opacity.
-  opacity = "0.9 override 0.8 override",
+  opacity = "0.95 override 0.9 override",
 })
 
 hl.window_rule({
   name = "browser",
   match = { class = [[^(floorp|firefox|zen|zen-beta|app\.zen_browser\.zen|google-chrome)$]] },
   -- override: a bare 1 multiplies active_opacity/inactive_opacity instead.
-  opacity = "1 override 0.9 override",
+  opacity = "1 override 1 override",
 })
 
 hl.window_rule({
@@ -95,7 +95,7 @@ hl.window_rule({
   float = true,
   center = true,
   size = { "monitor_w*0.7", "monitor_h*0.7" },
-  opacity = "0.9 override 0.8 override",
+  opacity = "0.95 override 0.9 override",
 })
 
 hl.window_rule({

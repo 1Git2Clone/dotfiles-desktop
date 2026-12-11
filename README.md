@@ -111,8 +111,21 @@ sudo cp -r data/caelestia-schemes/. "$(python3 -c 'import caelestia, os; print(o
 icon theme) on the current scheme without switching it. Hyprland runs it at
 every login, because a Plasma login rewrites the GTK and icon themes.
 
-The screenshot keys use the HyprCapture plugin when `HYPRCAPTURE_PLUGIN`
-loads one, and otherwise caelestia's own `screenshot` and `record`.
+The screenshot keys use HyprCapture, a Hyprland plugin, and caelestia's own
+`screenshot` and `record` when it isn't loaded. Off NixOS, build it against
+the installed Hyprland's headers (no hyprpm, no Hyprland clone), with the
+release tag matching your Hyprland, and again after a Hyprland upgrade:
+
+```sh
+git clone --depth 1 --branch v0.7.0-v0.57.2 https://github.com/gfhdhytghd/HyprCapture
+cd HyprCapture
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHYPRCAPTURE_GAINMAP_HEIC=OFF
+cmake --build build -j"$(nproc)"
+cmake --install build --prefix ~/.local
+```
+
+`capture.lua` loads `~/.local/lib/libhyprcapture.so` when `HYPRCAPTURE_PLUGIN`
+doesn't name another.
 
 ## Per machine
 

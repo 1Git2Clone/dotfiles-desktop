@@ -6,6 +6,16 @@
 -- Or hyprpm loaded it (autostart.lua's `hyprpm reload`), the way on other
 -- distributions; its reload re-parses this with the plugin present.
 local plugin = os.getenv("HYPRCAPTURE_PLUGIN")
+-- Built by hand against the system's Hyprland headers and installed with
+-- `cmake --install build --prefix ~/.local` (README), no hyprpm.
+if not plugin then
+  local built = os.getenv("HOME") .. "/.local/lib/libhyprcapture.so"
+  local f = io.open(built)
+  if f then
+    f:close()
+    plugin = built
+  end
+end
 local release = os.getenv("HYPRCAPTURE_HYPRLAND")
 if plugin and not (release and hl.version() ~= release) then
   hl.plugin.load(plugin)
