@@ -14,7 +14,7 @@
   ...
 }:
 let
-  root = assets + "/assets/third-party";
+  root = assets + "/assets";
   exists = name: builtins.pathExists (root + "/${name}");
 
   # caelestia's wallpaperDir (data/caelestia-shell.json). File by file, so a

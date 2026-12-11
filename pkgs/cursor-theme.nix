@@ -1,7 +1,7 @@
-# One builder for every cursor theme assets/ holds -- top level, or under
-# third-party/ when the artwork is someone else's. A theme is any directory
-# there with a cursors/ inside it; pkgs/cursors.nix finds them and names each
-# theme after its own directory, so adding one is dropping a folder.
+# One builder for every cursor theme dotfiles-assets' assets/ holds. A theme
+# is any directory there with a cursors/ inside it; pkgs/cursors.nix finds
+# them and names each theme after its own directory, so adding one is
+# dropping a folder.
 #
 # Two input formats, because a pack is either already XCursor or still the
 # Windows .ani/.cur it was published as:

@@ -27,11 +27,11 @@
     "dotfiles-assets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797001455,
-        "narHash": "sha256-90Bg0FDMMPAZusBXDsTDvfidl7H620Jq0Ao4tgnSKww=",
+        "lastModified": 1797009406,
+        "narHash": "sha256-REH6DPQIHsBApBZfN+E6XQ1rFOBgI+Ki34LkygvXQ8Q=",
         "ref": "main",
-        "rev": "fd33dbc719dfd17701826a3997cdd7b331bb3708",
-        "revCount": 8,
+        "rev": "8ffcb6fe3fa364f8ffc6326e675a913cde86b0d6",
+        "revCount": 9,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/dotfiles-assets"
       },

@@ -11,7 +11,7 @@
   thirdParty,
 }:
 let
-  roots = builtins.filter builtins.pathExists [ (thirdParty + "/assets/third-party") ];
+  roots = builtins.filter builtins.pathExists [ (thirdParty + "/assets") ];
 
   themesIn =
     root:
