@@ -1,0 +1,9 @@
+// Mounting an internal drive (the Windows disk) from Nautilus asks for an
+// admin password by default, and three mistyped prompts faillock the user.
+// Let wheel users in an active local session mount without one.
+polkit.addRule(function (action, subject) {
+  if (action.id === "org.freedesktop.udisks2.filesystem-mount-system" &&
+      subject.isInGroup("wheel") && subject.local && subject.active) {
+    return polkit.Result.YES;
+  }
+});

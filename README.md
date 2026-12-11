@@ -99,6 +99,16 @@ hook re-renders everything and runs the `hooks.d` scripts:
 - `vesktop` makes Vesktop re-read its themes;
 - dotfiles-term's own hooks repaint kitty and tmux.
 
+## Internal drives
+
+Nautilus asks for an admin password to mount an internal drive (a Windows
+disk), and three mistyped prompts lock the account for 10 minutes. This
+system rule lets wheel users mount them without one:
+
+```sh
+sudo install -m644 data/polkit/50-mount-internal.rules /etc/polkit-1/rules.d/
+```
+
 ## caelestia
 
 The `hu-tao` scheme is in `data/caelestia-schemes`. caelestia lists schemes
