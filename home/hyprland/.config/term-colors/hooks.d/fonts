@@ -19,8 +19,9 @@ fi
 
 shell=${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/shell.json
 [[ -f $shell && ! -L $shell ]] || exit 0
-new=$(jq --arg f "$font" --arg m "$mono" '
-  .appearance.font |= ((. // {})
+# The shell sizes its text in its own units: fontSize scales it, 10 being 1.
+new=$(jq --arg f "$font" --arg m "$mono" --argjson size "$size" '
+  .appearance.font |= ((. // {}) | .scale = ($size / 10)
     | .headline.family = $f | .title.family = $f | .body.family = $f
     | .label.family = $f | .mono.family = $m | .clock = $f | .workspaces = $f)
 ' "$shell")

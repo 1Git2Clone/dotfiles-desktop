@@ -185,7 +185,7 @@
               bash ${self}/home/hyprland/.config/term-colors/hooks.d/fonts $palette style
               jq -e '.bar.x == 1 and .appearance.font.headline.large.size == 24
                 and .appearance.font.headline.family == "F A" and .appearance.font.clock == "F A"
-                and .appearance.font.mono.family == "M B"' $XDG_CONFIG_HOME/caelestia/shell.json
+                and .appearance.font.mono.family == "M B" and .appearance.font.scale == 1.1' $XDG_CONFIG_HOME/caelestia/shell.json
               touch $out
             '';
 
@@ -197,9 +197,9 @@
       };
 
       devShells.${system} = {
-        default = pkgs.mkShell { packages = lintTools; };
-        # What CI and the pre-commit hooks run in.
-        ci = pkgs.mkShell { packages = lintTools; };
+        default = pkgs.mkShell { packages = lintTools ++ [ pkgs.mdbook ]; };
+        # What CI and the pre-commit hooks run in; mdbook builds docs/.
+        ci = pkgs.mkShell { packages = lintTools ++ [ pkgs.mdbook ]; };
       };
 
       formatter.${system} = pkgs.nixfmt;
