@@ -26,7 +26,7 @@ image {
 
 label {
   color: @red@;
-  font-family: "JetBrainsNerd Mono", monospace;
+  font-family: "@font@", monospace;
   font-size: 14pt;
   margin-top: 8px;
 }

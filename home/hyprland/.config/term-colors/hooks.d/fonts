@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# After each render: style.json's fonts into the settings other programs own,
+# merged rather than linked. GTK's live in dconf; caelestia's shell.json is
+# also where its settings window saves, so only the font keys are rewritten.
+set -euo pipefail
+
+style=${2:-${XDG_STATE_HOME:-$HOME/.local/state}/term-colors/style.json}
+[[ -r $style ]] || exit 0
+font=$(jq -r .font "$style")
+mono=$(jq -r .fontMono "$style")
+size=$(jq -r .fontSize "$style")
+[[ $font != null && $mono != null && $size != null ]] || exit 0
+
+if command -v gsettings >/dev/null && gsettings list-keys org.gnome.desktop.interface >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface font-name "$font $size" || true
+  gsettings set org.gnome.desktop.interface document-font-name "$font $size" || true
+  gsettings set org.gnome.desktop.interface monospace-font-name "$mono $size" || true
+fi
+
+shell=${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/shell.json
+[[ -f $shell && ! -L $shell ]] || exit 0
+new=$(jq --arg f "$font" --arg m "$mono" '
+  .appearance.font |= ((. // {})
+    | .headline.family = $f | .title.family = $f | .body.family = $f
+    | .label.family = $f | .mono.family = $m | .clock = $f | .workspaces = $f)
+' "$shell")
+[[ $new == "$(jq . "$shell")" ]] && exit 0
+tmp=$(mktemp "$shell.XXXXXX")
+printf '%s\n' "$new" >"$tmp"
+chmod 644 "$tmp"
+mv "$tmp" "$shell" # caelestia reloads it on change

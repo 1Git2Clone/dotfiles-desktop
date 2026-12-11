@@ -5,7 +5,7 @@
 #   man 5 mako
 # To view all configuration options.
 
-font=JetBrainsMono Nerd
+font=@font@ @fontSize@
 format=<b>%a ⏵</b> %s\n%b
 sort=-time
 output=eDP

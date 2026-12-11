@@ -8,6 +8,8 @@ local colours = ok and scheme
     active_border = { "rgba(ff3333ee)", "rgba(ff0099ee)" },
     inactive_border = "rgba(595959aa)",
     shadow = "rgba(1a1a1aee)",
+    active_opacity = 0.95,
+    inactive_opacity = 0.85,
   }
 
 hl.config({
@@ -39,8 +41,8 @@ hl.config({
   decoration = {
     rounding = 20,
     rounding_power = 2,
-    active_opacity = 0.95,
-    inactive_opacity = 0.85,
+    active_opacity = colours.active_opacity,
+    inactive_opacity = colours.inactive_opacity,
 
     shadow = {
       enabled = true,

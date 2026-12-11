@@ -11,8 +11,8 @@
 @import url("https://refact0r.github.io/midnight-discord/build/midnight.css");
 body {
   /* font options */
-  --font: "JetBrainsMono Nerd Font"; /* change to '' for default discord font */
-  --code-font: "JetBrainsMono NF"; /* change to '' for default discord font */
+  --font: "@font@";
+  --code-font: "@fontMono@";
   font-weight: 400; /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
   /* sizes */
   --gap: 12px; /* spacing between panels */

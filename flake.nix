@@ -104,8 +104,9 @@
         workstation = homes.workstation.activationPackage;
         hyprland = homes.hyprland.activationPackage;
 
-        # Every template renders against the palette: each placeholder is a
-        # palette key, so a typo fails here instead of leaving @key@ in a config.
+        # Every template renders against the palette and style: each
+        # placeholder is a key of one, so a typo fails here instead of leaving
+        # @key@ in a config.
         templates =
           pkgs.runCommand "dotfiles-desktop-templates"
             {
@@ -118,6 +119,7 @@
               export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config XDG_STATE_HOME=$TMPDIR/state
               mkdir -p $XDG_CONFIG_HOME/term-colors/templates
               cp ${dotfiles-term}/palette/scheme.json $XDG_CONFIG_HOME/term-colors/
+              cp ${dotfiles-term}/palette/style.json $XDG_CONFIG_HOME/term-colors/style.defaults.json
               cp ${self}/home/*/.config/term-colors/templates/* $XDG_CONFIG_HOME/term-colors/templates/
               bash ${dotfiles-term}/home/base/.local/bin/term-colors-apply --force 2>err
               if [ -s err ]; then cat err; exit 1; fi
@@ -172,6 +174,18 @@
               grep -qx 'Other=4,5,6' $k
               grep -qx '\[Colors:Window\]' $k
               grep -qx 'BackgroundNormal=10,11,12' $k
+
+              # fonts: caelestia's shell.json gets the style's families, and
+              # keeps every other key; without the file it is left absent.
+              printf '{"font":"F A","fontMono":"M B","fontSize":11}' > style
+              bash ${self}/home/hyprland/.config/term-colors/hooks.d/fonts $palette style
+              [ ! -e $XDG_CONFIG_HOME/caelestia/shell.json ]
+              mkdir -p $XDG_CONFIG_HOME/caelestia
+              printf '{"bar":{"x":1},"appearance":{"font":{"headline":{"large":{"size":24}}}}}' > $XDG_CONFIG_HOME/caelestia/shell.json
+              bash ${self}/home/hyprland/.config/term-colors/hooks.d/fonts $palette style
+              jq -e '.bar.x == 1 and .appearance.font.headline.large.size == 24
+                and .appearance.font.headline.family == "F A" and .appearance.font.clock == "F A"
+                and .appearance.font.mono.family == "M B"' $XDG_CONFIG_HOME/caelestia/shell.json
               touch $out
             '';
 

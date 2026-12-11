@@ -50,11 +50,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1797015344,
-        "narHash": "sha256-Y+U7QUM5uwLPi8Ti7dYHrqHeTXds944CEX/XM0JYaAY=",
+        "lastModified": 1797016185,
+        "narHash": "sha256-yhqBv5e84AyNYPcQRTPPTdzqviQtMkMzXn+y7lU5yu8=",
         "ref": "main",
-        "rev": "cbec69c321b7a54bf743a8ab156291e5b3f2cfaa",
-        "revCount": 22,
+        "rev": "e6e65a43bfe9b56c241fed0ac1ea882a2e9cb7de",
+        "revCount": 23,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/dotfiles-term"
       },

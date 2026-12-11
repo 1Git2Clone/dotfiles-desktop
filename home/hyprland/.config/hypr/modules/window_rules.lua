@@ -1,3 +1,9 @@
+-- The terminals' opacity is style.json's (templates/hypr-colours.lua); the
+-- literal is the fallback for when that file is not rendered yet.
+local state = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+local ok, style = pcall(dofile, state .. "/term-colors/hypr-colours.lua")
+local terminal_opacity = ok and style.terminal_opacity or "0.95 override 0.9 override"
+
 hl.window_rule({ name = "centerfloat-float", match = { tag = "centerfloat" }, float = true })
 hl.window_rule({ name = "centerfloat-center", match = { tag = "centerfloat" }, center = true })
 hl.window_rule({
@@ -80,7 +86,7 @@ hl.window_rule({
   name = "terminal",
   match = { class = "^[Kk]itty$" },
   -- Focused, then unfocused. override: absolute, not times active_opacity.
-  opacity = "0.95 override 0.9 override",
+  opacity = terminal_opacity,
 })
 
 hl.window_rule({
@@ -96,7 +102,7 @@ hl.window_rule({
   float = true,
   center = true,
   size = { "monitor_w*0.7", "monitor_h*0.7" },
-  opacity = "0.95 override 0.9 override",
+  opacity = terminal_opacity,
 })
 
 hl.window_rule({

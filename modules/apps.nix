@@ -16,6 +16,7 @@ let
     ".config/MangoHud/MangoHud.conf" = "MangoHud-MangoHud.conf";
     ".config/vesktop/themes/BasicBackground.theme.css" = "vesktop-themes-BasicBackground.theme.css";
     ".config/vesktop/themes/caelestia.theme.css" = "vesktop-themes-caelestia.theme.css";
+    ".config/vesktop/themes/DiscordPlus.theme.css" = "vesktop-themes-DiscordPlus.theme.css";
     ".config/heroic/themes/caelestia.css" = "heroic-caelestia.css";
     # Settings > Appearance.
     ".local/share/PrismLauncher/themes/caelestia/theme.json" = "prism-theme.json";

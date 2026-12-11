@@ -21,13 +21,19 @@ let
     ".config/waybar/style.css" = "waybar-style.css";
     ".config/wlogout/style.css" = "wlogout-style.css";
     ".config/wofi/style.css" = "wofi-style.css";
-    # kdeglobals is merged, not linked: hooks.d/kdeglobals.
+    ".config/hypr/hyprlock.conf" = "hyprlock.conf";
+    ".config/hypr/hyprqt6engine.conf" = "hyprqt6engine.conf";
+    ".config/fcitx5/conf/classicui.conf" = "fcitx5-classicui.conf";
+    # What "sans-serif" and "monospace" mean: GTK, Qt (qtengine asks for
+    # those two) and every app that names no font of its own.
+    ".config/fontconfig/conf.d/50-term-style.conf" = "fontconfig.conf";
+    # kdeglobals is merged, not linked: hooks.d/kdeglobals. So are GTK's
+    # fonts and caelestia's shell.json: hooks.d/fonts.
   };
 
   shellJson =
     let
       vendored = lib.importJSON ../data/caelestia-shell.json;
-      ui = "JetBrainsMono Nerd Font";
     in
     lib.recursiveUpdate vendored {
       # This map replaces upstream's defaults. Preserve its game-mode options
@@ -42,17 +48,9 @@ let
         "decoration:rounding" = vendored.border.rounding;
         "general:allow_tearing" = 1;
       };
-      appearance.font = {
-        headline.family = ui;
-        # The lock screen draws its clock at 7x headline.large; 32 overflows.
-        headline.large.size = 24;
-        title.family = ui;
-        body.family = ui;
-        label.family = ui;
-        mono.family = ui;
-        clock = ui;
-        workspaces = ui;
-      };
+      # The families are style.json's, merged in by hooks.d/fonts.
+      # The lock screen draws its clock at 7x headline.large; 32 overflows.
+      appearance.font.headline.large.size = 24;
     };
 
   # The CLI's own config. `caelestia record` hardcodes --sound to the

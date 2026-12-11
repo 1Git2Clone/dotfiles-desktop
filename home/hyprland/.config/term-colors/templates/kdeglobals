@@ -1,5 +1,10 @@
 [General]
 ColorScheme=hu-tao
+font=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=@font@,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=@fontMono@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 [Colors:View]
 BackgroundNormal=@base.rgb@
 BackgroundAlternate=@surface0.rgb@
@@ -91,3 +96,5 @@ ForegroundNeutral=@kneutralSelection.rgb@
 ForegroundPositive=@kpositiveSelection.rgb@
 DecorationFocus=@primary.rgb@
 DecorationHover=@primary.rgb@
+[WM]
+activeFont=@font@,@fontSize@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
