@@ -31,6 +31,35 @@ Both switches are dotfiles-term's: they check requirements, list the files
 they would replace and ask once, then activate. See dotfiles-term's README
 for details.
 
+## Requirements
+
+The lists are command names, so they hold on any distro. To print them:
+
+```sh
+nix eval --raw .#homeConfigurations.hyprland.config.term.requirementsText
+```
+
+They include dotfiles-term's, which its README covers. `hyprctl` is the only
+required one, and only for the `hyprland` role; the rest are optional.
+
+### Arch / CachyOS
+
+The only package names maintained:
+
+```sh
+# apps
+sudo pacman -S qbittorrent heroic-games-launcher-bin prismlauncher mangohud neovide umu-launcher vesktop-bin
+# hyprland
+sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
+  swaylock hyprlock hyprpaper fcitx5 cliphist wl-clipboard tesseract tesseract-data-eng libnotify
+paru -S caelestia-shell caelestia-cli
+# what Hyprland's autostart runs (each fails silently when missing)
+sudo pacman -S gnome-keyring polkit-gnome gammastep bluez-utils solaar trash-cli
+```
+
+On plain Arch, `wlogout`, `heroic-games-launcher-bin`, `umu-launcher` and
+`vesktop-bin` come from the AUR; CachyOS has them in its repos.
+
 ## Colours
 
 Every colour is a template rendered by dotfiles-term's `term-colors-apply`
