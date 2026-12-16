@@ -95,6 +95,7 @@ in
         "hyprpaper"
         "fcitx5"
         "cliphist"
+        "hyprpicker"
         "wl-paste"
         "tesseract"
         "notify-send"

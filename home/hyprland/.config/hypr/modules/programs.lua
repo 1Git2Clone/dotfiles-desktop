@@ -4,9 +4,15 @@ local xdg_data_dirs = home
   .. "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:"
   .. (os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share")
 
+-- The default terminal: Super+Q, and floating on Ctrl+Alt+T.
+local terminal = "ghostty"
+
 return {
-  -- Super+Q; Super+Return keeps kitty.
-  terminal = "ghostty",
+  terminal = terminal,
+  -- Kitty and Ghostty both take --class=. Ghostty's must be a valid GTK
+  -- application ID, which needs a dot. window_rules.lua floats this class.
+  floating_terminal = terminal .. " --class=term.floating",
+  -- Super+Return keeps kitty.
   terminal_alt = "kitty",
   file_manager = "nautilus -w",
   menu = "export XDG_DATA_DIRS=" .. xdg_data_dirs .. " && wofi --show drun",

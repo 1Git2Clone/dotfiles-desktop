@@ -37,6 +37,8 @@ hl.config({
       save = true,
       clipboard = true,
       show_thumbnail = true,
+      -- The thumbnail overlay already says it was taken.
+      screenshot_notification = false,
       save_dir = "$XDG_PICTURES_DIR/Screenshots",
       record_save_dir = "$XDG_VIDEOS_DIR/Screenrecords",
     },

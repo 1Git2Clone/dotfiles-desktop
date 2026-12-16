@@ -33,7 +33,7 @@ paru -S spicetify-cli
 sudo pacman -S solaar
 # hyprland
 sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar mako wofi wlogout \
-  swaylock hyprlock hyprpaper fcitx5 cliphist wl-clipboard tesseract tesseract-data-eng libnotify
+  swaylock hyprlock hyprpaper fcitx5 cliphist hyprpicker wl-clipboard tesseract tesseract-data-eng libnotify
 paru -S caelestia-shell caelestia-cli
 # the GTK 3 theme caelestia's GTK colours are written against
 sudo pacman -S adw-gtk-theme

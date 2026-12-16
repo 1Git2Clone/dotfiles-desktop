@@ -154,7 +154,7 @@ function M.setup(programs)
     hl.bind(main_mod .. " + CTRL + V", exec("cliphist list | wofi -dmenu | cliphist decode | wl-copy"))
     hl.bind(main_mod .. " + CTRL + C", exec("cliphist-remove-entry.sh"))
     -- hl.bind("CTRL + ALT + C", exec("get-cursor-pos.sh"))
-    hl.bind("CTRL + ALT + T", exec([[kitty --class "floating-term"]]))
+    hl.bind("CTRL + ALT + T", exec(programs.floating_terminal))
     hl.bind(main_mod .. " + t", exec("screenshot-ocr"))
     hl.bind(
       main_mod .. " + SHIFT + t",
@@ -162,6 +162,8 @@ function M.setup(programs)
     )
     hl.bind("ALT + E", exec("caelestia emoji -p"))
     hl.bind(main_mod .. " + SHIFT + P", exec("power-mode.sh"))
+    -- Copies the picked colour's hex to the clipboard.
+    hl.bind(main_mod .. " + CTRL + P", exec("hyprpicker -a"))
     hl.bind("CTRL + " .. main_mod .. " + J", exec("autoclicker.sh"))
 
     hl.bind(main_mod .. " + left", hl.dsp.focus({ direction = "left" }))
