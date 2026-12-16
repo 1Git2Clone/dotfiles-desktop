@@ -99,6 +99,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+  name = "roblox-studio",
+  -- explorer.exe is Wine's virtual desktop, used to log in (Vinegar's virtual_desktop).
+  match = { class = [[^(robloxstudiobeta\.exe|explorer\.exe)$]] },
+  opacity = "1 override 1 override",
+})
+
+hl.window_rule({
   name = "floating-terminal",
   match = { class = [[^(term\.floating)$]] },
   float = true,
