@@ -46,6 +46,10 @@ let
     record.extraArgs = [
       "-a"
       "default_output|default_input"
+      # The shell's button starts the recorder with a pipe nobody reads once
+      # `caelestia record` returns; the once-a-second fps line then kills it.
+      "-v"
+      "no"
     ];
     theme = {
       enableTerm = false;
