@@ -35,6 +35,24 @@ cmake --install build --prefix ~/.local
 `capture.lua` loads `~/.local/lib/libhyprcapture.so` when `HYPRCAPTURE_PLUGIN`
 doesn't name another.
 
+## Clips
+
+`clip-replay` starts with the session and keeps the last minute of every
+monitor in RAM. Super+Alt+R (`clip-save`) saves the focused monitor's, and
+`clip-compress` fits it under 8 MB (a two-pass x264 encode, at 720p when the
+bitrate is too low for 1080p) into `~/Videos/Clips/YYYY/MM/dd-hh-mm-ss-ms.mp4`
+and puts the file on the clipboard, ready to paste into Discord.
+
+Each clip has four audio tracks: the mic, media players (Spotify and the
+browsers in `clip-replay`'s `players`), Discord, and everything else.
+Discord's voice chat and its notification sounds share a track: Vesktop
+mixes them into one stream itself. Most players, Discord's included, play
+only the first track.
+
+The buffers run a copy of `gpu-screen-recorder` named `gsr-replay`, since
+caelestia's record button takes any `gpu-screen-recorder` for its own
+recording. Restart `clip-replay` after plugging in a monitor.
+
 ## Terminals
 
 Super+Q opens Ghostty, Super+Return kitty (`programs.lua`), and Ctrl+Alt+T a

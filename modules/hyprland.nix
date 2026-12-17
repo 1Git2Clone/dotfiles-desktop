@@ -111,6 +111,11 @@ in
         "ydotoold"
         "setsid"
         "awk"
+        # clip-replay, clip-save and clip-compress (Super+Alt+R).
+        "gpu-screen-recorder"
+        "ffmpeg"
+        "ffprobe"
+        "flock"
       ];
     };
   };

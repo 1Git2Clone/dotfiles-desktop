@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Super+Alt+R: saves the focused monitor's last minute from clip-replay.
+set -euo pipefail
+
+mon=$(hyprctl monitors -j | jq -r '.[] | select(.focused).name')
+pid=$(cat "${XDG_RUNTIME_DIR:?}/clip/$mon.pid" 2>/dev/null || true)
+if [[ -z $pid ]] || ! kill -0 "$pid" 2>/dev/null; then
+  notify-send "Clip not saved" "Nothing is buffering $mon: is clip-replay running?"
+  exit 1
+fi
+kill -USR1 "$pid"

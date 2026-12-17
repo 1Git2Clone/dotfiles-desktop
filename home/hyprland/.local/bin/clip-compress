@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# gpu-screen-recorder runs this after saving a replay (clip-replay's -sc):
+# fits it under 8 MB into ~/Videos/Clips/YYYY/MM/dd-hh-mm-ss-ms.mp4 and puts
+# the file on the clipboard, ready to paste into Discord.
+set -euo pipefail
+
+src=$1
+[[ ${2:-replay} == replay ]] || exit 0
+out=$HOME/Videos/Clips/$(date +%Y/%m/%d-%H-%M-%S-%3N).mp4
+mkdir -p "${out%/*}"
+trap 'notify-send "Clip failed" "The raw replay is kept at $src"' ERR
+
+limit=$((8 * 1000 * 1000))
+if (($(stat -c %s "$src") <= limit)); then
+  mv "$src" "$out"
+else
+  dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$src")
+  tracks=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$src" | wc -l)
+  audio_k=64
+  # 5% under the limit for the container's own bytes.
+  video_k=$(awk -v d="$dur" -v a=$((audio_k * tracks)) -v l=$limit \
+    'BEGIN { v = l * 8 * 0.95 / d / 1000 - a; printf "%d", (v < 150 ? 150 : v) }')
+  # 1080p needs more than about 2.5 Mb/s to look like anything.
+  vf=()
+  ((video_k < 2500)) && vf=(-vf scale=-2:720)
+  logs=$(mktemp -d)
+  enc=(-c:v libx264 -preset medium -b:v "${video_k}k" "${vf[@]}" -passlogfile "$logs/pass")
+  ffmpeg -nostdin -y -v error -i "$src" -map 0:v "${enc[@]}" -pass 1 -an -f null /dev/null
+  ffmpeg -nostdin -y -v error -i "$src" -map 0 "${enc[@]}" -pass 2 \
+    -c:a aac -b:a "${audio_k}k" -movflags +faststart "$out"
+  rm -rf "$logs" "$src"
+fi
+
+printf 'file://%s\n' "$out" | wl-copy --type text/uri-list
+notify-send "Clip saved ($(du -h "$out" | cut -f1))" "$out — on the clipboard"

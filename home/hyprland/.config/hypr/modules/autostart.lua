@@ -49,6 +49,9 @@ function M.setup(programs)
 
     hl.exec_cmd("fcitx5")
 
+    -- The last minute of every monitor, for Super+Alt+R.
+    hl.exec_cmd("clip-replay")
+
     hl.exec_cmd("usb-device-connect.sh")
   end)
 end

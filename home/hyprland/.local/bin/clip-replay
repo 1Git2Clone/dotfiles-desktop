@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Keeps the last minute of every monitor in RAM; clip-save (Super+Alt+R)
+# saves the focused one's, and clip-compress files it under ~/Videos/Clips.
+# Audio comes as four tracks: the mic, media players, Discord, everything else.
+set -euo pipefail
+
+dir=${XDG_RUNTIME_DIR:?}/clip
+mkdir -p "$dir/raw"
+exec 9>"$dir/lock"
+flock -n 9 || exit 0 # already running
+# Not to whatever started it: a terminal fills up, and a pipe can close.
+exec >"$dir/log" 2>&1
+
+# A copy under its own name: caelestia's record button takes any
+# `pidof gpu-screen-recorder` for its own recording, and its stop is a
+# `pkill -f gpu-screen-recorder`.
+cp -f "$(command -v gpu-screen-recorder)" "$dir/gsr-replay"
+
+players=(Spotify Zen Firefox Brave Chromium "Google Chrome" mpv vlc)
+# Voice chat and its pings share one stream: Electron mixes its audio itself.
+chats=(vesktop Discord WebCord)
+media=$(printf 'app:%s|' "${players[@]}")
+chat=$(printf 'app:%s|' "${chats[@]}")
+other=$(printf 'app-inverse:%s|' "${players[@]}" "${chats[@]}")
+
+trap 'kill $(jobs -p) 2>/dev/null' EXIT
+trap 'exit 0' INT TERM
+# shortcut: the monitors at login only; restart clip-replay after a hotplug.
+for mon in $(hyprctl monitors -j | jq -r '.[].name'); do
+  "$dir/gsr-replay" -w "$mon" -f 60 -c mp4 -r 60 -v no \
+    -a default_input -a "${media%|}" -a "${chat%|}" -a "${other%|}" \
+    -sc "$(dirname "$0")/clip-compress" -o "$dir/raw" &
+  echo $! >"$dir/$mon.pid"
+done
+wait

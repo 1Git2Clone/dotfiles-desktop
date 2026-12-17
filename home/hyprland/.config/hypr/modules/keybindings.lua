@@ -151,6 +151,8 @@ function M.setup(programs)
     hl.bind("CTRL + ALT + s", capture("quick", "window", "caelestia screenshot -r"))
     hl.bind("Print", capture("open_editor", nil, "caelestia screenshot -r -f"))
     hl.bind("ALT + Print", capture("record_toggle", nil, "caelestia record -s"))
+    -- Saves the focused monitor's last minute, under 8 MB, to ~/Videos/Clips.
+    hl.bind(main_mod .. " + ALT + R", exec("clip-save"))
     hl.bind(main_mod .. " + CTRL + V", exec("cliphist list | wofi -dmenu | cliphist decode | wl-copy"))
     hl.bind(main_mod .. " + CTRL + C", exec("cliphist-remove-entry.sh"))
     -- hl.bind("CTRL + ALT + C", exec("get-cursor-pos.sh"))
