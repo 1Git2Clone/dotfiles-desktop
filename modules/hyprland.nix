@@ -6,6 +6,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   termFiles,
   termSrc,
   ...
@@ -66,7 +67,9 @@ in
       }) rendered
       // {
         ".config/caelestia/cli.json".source = json "cli.json" cliJson;
-      };
+      }
+      # SUPER+F6 toggles it (keybindings.lua).
+      // termFiles.bin { inherit (inputs.cli-utils.lib.scriptFiles.desktop) "autoclicker.sh"; };
 
     # Written once, then the machine's or caelestia's own.
     term.seeds = {
@@ -99,6 +102,11 @@ in
         "wl-paste"
         "tesseract"
         "notify-send"
+        # autoclicker.sh; it starts ydotoold itself, which needs /dev/uinput.
+        "ydotool"
+        "ydotoold"
+        "setsid"
+        "awk"
       ];
     };
   };

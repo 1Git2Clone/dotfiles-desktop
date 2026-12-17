@@ -164,7 +164,8 @@ function M.setup(programs)
     hl.bind(main_mod .. " + SHIFT + P", exec("power-mode.sh"))
     -- Copies the picked colour's hex to the clipboard.
     hl.bind(main_mod .. " + CTRL + P", exec("hyprpicker -a"))
-    hl.bind("CTRL + " .. main_mod .. " + J", exec("autoclicker.sh"))
+    -- Toggles left-clicking every 100 ms at the cursor.
+    hl.bind(main_mod .. " + F6", exec("autoclicker.sh"))
 
     hl.bind(main_mod .. " + left", hl.dsp.focus({ direction = "left" }))
     hl.bind(main_mod .. " + right", hl.dsp.focus({ direction = "right" }))
