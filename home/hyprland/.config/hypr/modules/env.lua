@@ -20,6 +20,14 @@ function M.setup(programs)
   hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
   hl.env("QT_STYLE_OVERRIDE", "adwaita")
   hl.env("XDG_DATA_DIRS", programs.xdg_data_dirs)
+
+  -- The session starts without ~/.local/bin, where the binds' scripts live
+  -- (autoclicker.sh, screenshot-ocr). Guarded: a reload re-runs this.
+  local bin = os.getenv("HOME") .. "/.local/bin"
+  local path = os.getenv("PATH") or ""
+  if not (":" .. path .. ":"):find(":" .. bin .. ":", 1, true) then
+    hl.env("PATH", bin .. ":" .. path)
+  end
 end
 
 return M
