@@ -38,3 +38,8 @@ change.
 `~/Games/umu` holds hand-written launchers that run games through umu, with
 `.desktop` entries and icons from the `assets` role. MangoHud's config is a
 template, so its colours follow the scheme.
+
+## mpv
+
+`scripts/copy-filename.lua` binds Shift+C to copy the current file's name,
+without its extension, through `wl-copy`.

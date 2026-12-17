@@ -33,7 +33,7 @@ documentation.**
 | Role | What it adds |
 |---|---|
 | `hyprland` | Hyprland's Lua config, waybar, wofi, mako, wlogout, swaylock, hyprlock, fcitx5, caelestia's config, KDE's and GTK's colours and fonts, the fontconfig defaults |
-| `apps` | Vesktop, qBittorrent, Heroic and Prism themes, spicetify, MangoHud, Neovide, the game launchers |
+| `apps` | Vesktop, qBittorrent, Heroic and Prism themes, spicetify, MangoHud, Neovide, an mpv script, the game launchers |
 | `g502` | the Logitech G502 X Plus's lighting, following the palette through Solaar |
 | `assets` | wallpapers, cursors, the Hutao-Folders icons and the game icons, from the private dotfiles-assets |
 
