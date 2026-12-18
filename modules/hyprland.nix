@@ -114,6 +114,7 @@ in
         "ffmpeg"
         "ffprobe"
         "flock"
+        "wpctl"
       ];
     };
   };
