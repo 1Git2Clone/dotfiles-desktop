@@ -16,7 +16,6 @@ let
 
   # The app's path -> the template it is rendered from.
   rendered = {
-    ".config/mako/config" = "mako-config";
     ".config/swaylock/config" = "swaylock-config";
     ".config/waybar/config.jsonc" = "waybar-config.jsonc";
     ".config/waybar/style.css" = "waybar-style.css";
@@ -94,7 +93,6 @@ in
       optional = [
         "caelestia"
         "waybar"
-        "makoctl"
         "wofi"
         "wlogout"
         "swaylock"

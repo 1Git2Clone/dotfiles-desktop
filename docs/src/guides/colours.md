@@ -21,7 +21,7 @@ A caelestia scheme switch runs `caelestia-theme-hook` (its `postHook`). The
 hook re-renders everything and runs the `hooks.d` scripts, as does every
 change to the palette or style:
 
-- `desktop` reloads waybar, mako and every running Hyprland;
+- `desktop` reloads waybar and every running Hyprland;
 - `kdeglobals` writes the colour and font keys into KDE's `kdeglobals`, only
   while a Hyprland session runs. It merges key by key and never links the
   file, since Plasma keeps its theme and shortcuts there too;

@@ -23,8 +23,8 @@ Keys you leave out keep the repo's defaults.
 
 | Key | Where |
 |---|---|
-| `font` | waybar, mako, wlogout, swaylock, hyprlock, fcitx5's popup, the Vesktop themes, Spotify, Qt (qtengine's `config.json`), hyprqt6engine, caelestia's shell (every family but `mono`), GTK (`font-name`, `document-font-name`), KDE (`kdeglobals`), and fontconfig's `sans-serif` and `system-ui` |
-| `fontSize` | everything outside the terminal: mako, hyprlock, fcitx5, Qt, hyprqt6engine, GTK, KDE, Discord (its root size, in points, which its whole UI scales from), and caelestia's shell, whose own scale becomes `fontSize / 10` |
+| `font` | waybar, wlogout, swaylock, hyprlock, fcitx5's popup, the Vesktop themes, Spotify, Qt (qtengine's `config.json`), hyprqt6engine, caelestia's shell (every family but `mono`), GTK (`font-name`, `document-font-name`), KDE (`kdeglobals`), and fontconfig's `sans-serif` and `system-ui` |
+| `fontSize` | everything outside the terminal: hyprlock, fcitx5, Qt, hyprqt6engine, GTK, KDE, Discord (its root size, in points, which its whole UI scales from), and caelestia's shell, whose own scale becomes `fontSize / 10` |
 | `fontMono` | kitty, Ghostty, caelestia's `mono`, Vesktop's code blocks, GTK's `monospace-font-name`, KDE's fixed font, and fontconfig's `monospace` |
 | `fontMonoSize` | kitty and Ghostty |
 | `fontAntialias` | Ghostty (kitty always smooths), and every app drawing the two chosen fonts through fontconfig (Qt, the shell, Electron); GTK's `font-antialiasing` and KDE's `XftAntialias`, which are for all fonts |
@@ -48,8 +48,8 @@ that names no font of its own.
   with its colour keys.
 - **Hyprland's Lua** reads `hypr-colours.lua`, rendered with the opacity keys.
 
-The hooks run after every render, so Hyprland reloads, mako reloads, waybar
-restyles and the shell reloads `shell.json` on its own. kitty re-reads its
+The hooks run after every render, so Hyprland reloads, waybar restyles and
+the shell reloads `shell.json` on its own. kitty re-reads its
 config on `USR1`. GTK and Qt apps that are already open may need a restart to
 change font.
 
