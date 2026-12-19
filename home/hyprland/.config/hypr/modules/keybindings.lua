@@ -149,7 +149,8 @@ function M.setup(programs)
     hl.bind(main_mod .. " + s", capture("open_editor", nil, "caelestia screenshot -r -f"))
     hl.bind(main_mod .. " + SHIFT + s", capture("quick", "fullscreen", "caelestia screenshot"))
     hl.bind("CTRL + ALT + s", capture("quick", "window", "caelestia screenshot -r"))
-    hl.bind("Print", capture("open_editor", nil, "caelestia screenshot -r -f"))
+    -- Instant, no overlay or Shift: games bind Shift and move on before a selection.
+    hl.bind("Print", capture("quick", "fullscreen", "caelestia screenshot"))
     hl.bind("ALT + Print", capture("record_toggle", nil, "caelestia record -s"))
     -- Saves the focused monitor's last minute, under 8 MB, to ~/Videos/Clips.
     hl.bind(main_mod .. " + ALT + R", exec("clip-save"))
