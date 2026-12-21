@@ -15,6 +15,12 @@ scheme=$1
 conf=${XDG_CONFIG_HOME:-$HOME/.config}/solaar/config.yaml
 [[ -f $conf ]] || exit 0
 
+# caelestia's hook and the path unit can render at once. Each would restart
+# Solaar, and the second start finds the first and opens its window instead;
+# taking turns, the second finds the file already done and stops.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/g502-solaar.lock"
+flock 9
+
 # An LED's channels are linear light and a screen's hex is gamma-encoded, so
 # the palette's colours as-is come out washed white. 1.8 matches them by eye;
 # 0.75 is brightness.
@@ -68,6 +74,6 @@ if [[ -n $pid ]]; then
   if command -v systemd-run >/dev/null; then
     systemd-run --user --collect --quiet -- env -i "${envs[@]}" solaar --window=hide
   else
-    env -i "${envs[@]}" setsid -f solaar --window=hide >/dev/null 2>&1
+    env -i "${envs[@]}" setsid -f solaar --window=hide >/dev/null 2>&1 9>&-
   fi
 fi
