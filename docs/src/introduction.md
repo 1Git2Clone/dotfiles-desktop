@@ -21,7 +21,7 @@ terminal-only machines and servers.
 |---|---|
 | `hyprland` | Hyprland's Lua config, waybar, wofi, wlogout, swaylock and hyprlock, fcitx5, the portal config, caelestia's `shell.json` and `cli.json`, the scheme's colours and the style's fonts in `kdeglobals`, GTK's fonts, and `screenshot-ocr` |
 | `apps` | Vesktop themes, qBittorrent themes, Heroic and Prism themes, spicetify, MangoHud, Neovide, an mpv script, and the game launchers (`~/Games/umu`, `.desktop` entries) |
-| `peripherals` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart |
+| `peripherals` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and Solaar's autostart; a WirePlumber rule for the Fifine AM8T's headphone volume |
 | `assets` | caelestia's wallpapers, the cursor themes, the Hutao-Folders icon theme and the game launchers' icons, from the private dotfiles-assets |
 
 | Home | Roles | Switch |

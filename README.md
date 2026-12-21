@@ -34,7 +34,7 @@ documentation.**
 |---|---|
 | `hyprland` | Hyprland's Lua config, waybar, wofi, wlogout, swaylock, hyprlock, fcitx5, caelestia's config, KDE's and GTK's colours and fonts, the fontconfig defaults |
 | `apps` | Vesktop, qBittorrent, Heroic and Prism themes, spicetify, MangoHud, Neovide, an mpv script, the game launchers |
-| `peripherals` | the Logitech G502 X Plus's lighting, following the palette through Solaar |
+| `peripherals` | the Logitech G502 X Plus's lighting, following the palette through Solaar, and the Fifine AM8T's headphone volume |
 | `assets` | wallpapers, cursors, the Hutao-Folders icons and the game icons, from the private dotfiles-assets |
 
 ## Use

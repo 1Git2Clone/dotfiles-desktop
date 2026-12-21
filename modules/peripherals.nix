@@ -1,4 +1,5 @@
-# The devices on this desk.
+# The devices on this desk. The Fifine AM8T mic: a WirePlumber rule that
+# makes its headphone volume work (wireplumber.conf.d/51-fifine-am8t.conf).
 #
 # The Logitech G502 X Plus, through Solaar: its lighting follows the palette,
 # primary to tertiary along the strip (hooks.d/g502), and Solaar starts with
@@ -25,6 +26,7 @@
       "solaar"
       "pgrep"
       "systemd-run"
+      "wireplumber"
     ];
   };
 }

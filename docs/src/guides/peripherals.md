@@ -30,3 +30,15 @@ Then pick Profile 1 under Onboard Profiles in Solaar.
 On Plasma, OpenRGB fights Solaar for the mouse and leaves it dark. If OpenRGB
 is installed, untick the Logitech devices in its settings, and don't run its
 server at boot.
+
+## The Fifine AM8T
+
+Headphones plugged into the mic play through its own sound card. It reports
+its headphone volume as 0 to +16 dB, but its 0 is silence, so PipeWire parks
+the hardware there and the headphones go quiet. `51-fifine-am8t.conf` makes
+WirePlumber use its 32 raw steps as a plain volume scale
+(`api.alsa.ignore-dB`). It takes effect when WirePlumber restarts or the mic
+is plugged in.
+
+Its lighting can't be set from the computer: neither OpenRGB nor Fifine's own
+app supports it. It's the RGB button on the mic.
