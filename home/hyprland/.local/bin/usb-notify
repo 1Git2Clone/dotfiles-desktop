@@ -29,8 +29,9 @@ handle() {
       # Interface class 01 is audio.
       if [[ ${ev[ID_USB_INTERFACES]:-} =~ :01[0-9a-f]{4}: ]]; then
         # Waits in the background for the click; Caelestia adds the dismiss itself.
+        # 9>&-: a pavucontrol left open would otherwise hold the lock.
         { [[ $(notify-send -a USB -i "$icons/audio-card.svg" -A open=Open "USB connected" "$n") == open ]] &&
-          pavucontrol --tab=5; } >/dev/null 2>&1 &
+          pavucontrol --tab=5; } >/dev/null 2>&1 9>&- &
       else
         notify-send -a USB -i "$icons/drive-removable-media-usb.svg" "USB connected" "$n" || true
       fi
