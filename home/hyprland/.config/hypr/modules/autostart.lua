@@ -52,7 +52,8 @@ function M.setup(programs)
     -- The last minute of every monitor, for Super+Alt+R.
     hl.exec_cmd("clip-replay")
 
-    hl.exec_cmd("usb-device-connect.sh")
+    -- USB plug/unplug notifications.
+    hl.exec_cmd("usb-notify")
   end)
 end
 

@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# A notification when a USB device is plugged in or pulled out. An audio
+# device's comes with "Open", which shows it in pavucontrol.
+set -euo pipefail
+
+exec 9>"${XDG_RUNTIME_DIR:?}/usb-notify.lock"
+flock -n 9 || exit 0 # already running
+
+declare -A names # DEVPATH -> name, for the unplug event
+declare -A ev
+# By path: caelestia's notifications draw a checkerboard for a themed name.
+# shortcut: Papirus-Dark's own files, change these if the icon theme changes.
+icons=/usr/share/icons/Papirus-Dark/64x64/devices
+
+name() {
+  local v=${ev[ID_VENDOR_FROM_DATABASE]:-${ev[ID_VENDOR]:-}} m=${ev[ID_MODEL_FROM_DATABASE]:-${ev[ID_MODEL]:-}}
+  local n="${v//_/ } ${m//_/ }"
+  n=${n# }
+  echo "${n:-USB device}"
+}
+
+handle() {
+  local path=${ev[DEVPATH]:-}
+  case ${ev[ACTION]:-} in
+    add)
+      local n
+      n=$(name)
+      names[$path]=$n
+      # Interface class 01 is audio.
+      if [[ ${ev[ID_USB_INTERFACES]:-} =~ :01[0-9a-f]{4}: ]]; then
+        # Waits in the background for the click; Caelestia adds the dismiss itself.
+        { [[ $(notify-send -a USB -i "$icons/audio-card.svg" -A open=Open "USB connected" "$n") == open ]] &&
+          pavucontrol --tab=5; } >/dev/null 2>&1 &
+      else
+        notify-send -a USB -i "$icons/drive-removable-media-usb.svg" "USB connected" "$n" || true
+      fi
+      ;;
+    remove)
+      notify-send -a USB -i "$icons/drive-removable-media-usb.svg" "USB disconnected" "${names[$path]:-$(name)}" || true
+      unset "names[$path]"
+      ;;
+  esac
+}
+
+# usb_device: whole devices, not each of their interfaces.
+while IFS= read -r line; do
+  if [[ -z $line ]]; then
+    handle
+    ev=()
+  elif [[ $line == *=* ]]; then
+    ev[${line%%=*}]=${line#*=}
+  fi
+done < <(udevadm monitor --udev --property --subsystem-match=usb/usb_device)

@@ -115,6 +115,9 @@ in
         "ffprobe"
         "flock"
         "wpctl"
+        # usb-notify; pavucontrol opens on its notification's "Open".
+        "udevadm"
+        "pavucontrol"
       ];
     };
   };
