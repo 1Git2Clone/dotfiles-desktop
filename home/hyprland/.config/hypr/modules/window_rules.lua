@@ -32,7 +32,6 @@ hl.window_rule({
   match = { class = "^(xdg-desktop-portal-gtk)$", title = "Open Files" },
   tag = "+centerfloat",
 })
-hl.window_rule({ name = "tag-centerfloat-pavucontrol", match = { class = "^(pavucontrol)$" }, tag = "+centerfloat" })
 hl.window_rule({
   name = "tag-centerfloat-fcitx5",
   match = { class = "^(org.fcitx.fcitx5-config-qt)$" },
@@ -70,6 +69,15 @@ hl.window_rule({
   float = true,
   center = true,
   size = { "monitor_w*0.8", "monitor_h*0.8" },
+})
+
+hl.window_rule({
+  name = "pavucontrol-rules",
+  -- GTK4's pavucontrol (6.x) uses its app ID as the class, not "pavucontrol".
+  match = { class = [[^(org\.pulseaudio\.pavucontrol)$]] },
+  float = true,
+  center = true,
+  size = { "monitor_w*0.75", "monitor_h*0.75" },
 })
 
 hl.window_rule({
