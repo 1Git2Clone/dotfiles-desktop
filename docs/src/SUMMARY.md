@@ -12,7 +12,7 @@
 - [caelestia and Hyprland](guides/caelestia.md)
 - [Apps](guides/apps.md)
 - [Assets](guides/assets.md)
-- [The G502 X Plus](guides/g502.md)
+- [Peripherals](guides/peripherals.md)
 - [Development](guides/development.md)
 
 # Architecture

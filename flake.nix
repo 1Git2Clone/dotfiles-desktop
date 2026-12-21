@@ -61,14 +61,14 @@
         # The apps' config on any desktop (KDE here, today).
         workstation = mkHome [
           "apps"
-          "g502"
+          "peripherals"
           "assets"
         ];
         # A Hyprland + caelestia session as well.
         hyprland = mkHome [
           "hyprland"
           "apps"
-          "g502"
+          "peripherals"
           "assets"
         ];
       };
@@ -148,13 +148,13 @@
               # device's block is left alone; a second run changes nothing.
               printf -- '- 1.1.20\n- _NAME: G502 X PLUS\n  per-key-lighting: {1: 0}\n  rgb_control: false\n- _NAME: Other Keyboard\n  per-key-lighting: {1: 0}\n  rgb_control: false\n' \
                 > $XDG_CONFIG_HOME/solaar/config.yaml
-              bash ${self}/home/g502/.config/term-colors/hooks.d/g502 $palette
+              bash ${self}/home/peripherals/.config/term-colors/hooks.d/g502 $palette
               awk '/^- _NAME: G502/,/^- _NAME: Other/' $XDG_CONFIG_HOME/solaar/config.yaml > g502
               grep -qE '^  per-key-lighting: \{1: [0-9]+(, [0-9]: [0-9]+){7}\}$' g502
               grep -qx '  rgb_control: true' g502
               awk '/^- _NAME: Other/,0' $XDG_CONFIG_HOME/solaar/config.yaml | grep -qx '  per-key-lighting: {1: 0}'
               cp $XDG_CONFIG_HOME/solaar/config.yaml once
-              bash ${self}/home/g502/.config/term-colors/hooks.d/g502 $palette
+              bash ${self}/home/peripherals/.config/term-colors/hooks.d/g502 $palette
               cmp once $XDG_CONFIG_HOME/solaar/config.yaml
 
               # kdeglobals: untouched with no Hyprland running; with one, the

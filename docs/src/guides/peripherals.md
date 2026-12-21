@@ -1,4 +1,8 @@
-# The G502 X Plus
+# Peripherals
+
+The `peripherals` role is for the devices on this desk.
+
+## The G502 X Plus
 
 Solaar holds the mouse's colours, and the lights go dark when it exits, so it
 starts with the session: from `autostart.lua` in Hyprland, from an XDG

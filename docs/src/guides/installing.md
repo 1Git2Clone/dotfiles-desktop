@@ -29,7 +29,7 @@ The only package names maintained:
 # apps
 sudo pacman -S nautilus thunar qbittorrent heroic-games-launcher prismlauncher mangohud neovide umu-launcher vesktop-bin
 paru -S spicetify-cli
-# g502
+# peripherals
 sudo pacman -S solaar
 # hyprland
 sudo pacman -S hyprland xdg-desktop-portal-hyprland waybar wofi wlogout \

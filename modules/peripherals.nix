@@ -1,3 +1,5 @@
+# The devices on this desk.
+#
 # The Logitech G502 X Plus, through Solaar: its lighting follows the palette,
 # primary to tertiary along the strip (hooks.d/g502), and Solaar starts with
 # the session, since the mouse goes dark the moment Solaar exits. Hyprland
@@ -12,8 +14,8 @@
   ...
 }:
 {
-  config = lib.mkIf config.term.roles.g502 {
-    term.files = termFiles.fromDir ../home/g502;
+  config = lib.mkIf config.term.roles.peripherals {
+    term.files = termFiles.fromDir ../home/peripherals;
 
     # Solaar's own state: written once, then Solaar rewrites it as it runs
     # (battery, DPI, cookies). The hook keeps only the lighting in step.

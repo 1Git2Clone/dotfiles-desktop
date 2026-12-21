@@ -26,7 +26,7 @@ change to the palette or style:
   while a Hyprland session runs. It merges key by key and never links the
   file, since Plasma keeps its theme and shortcuts there too;
 - `fonts` sets GTK's fonts and caelestia's font families;
-- `g502` repaints the mouse ([The G502 X Plus](g502.md));
+- `g502` repaints the mouse ([Peripherals](peripherals.md));
 - `vesktop` makes Vesktop re-read its themes;
 - dotfiles-term's own hooks repaint kitty and tmux.
 

@@ -5,7 +5,7 @@
   imports = [
     ./hyprland.nix
     ./apps.nix
-    ./g502.nix
+    ./peripherals.nix
     ./assets.nix
   ];
 
@@ -14,7 +14,7 @@
       [
         "hyprland"
         "apps"
-        "g502"
+        "peripherals"
         "assets"
       ]
       (
