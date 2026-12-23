@@ -39,33 +39,45 @@
       # dotfiles-term's roles plus these, in one home-manager generation:
       # home-manager keeps one per user, so a second switch would delete the
       # first one's links.
+      # Any home of dotfiles-term's roles and these. An importer (nixos-dotfiles)
+      # names every role itself and adds its own modules and nixpkgs.
       mkHome =
-        roles:
-        term.mkHome {
-          username = "hutao";
-          homeDirectory = "/home/hutao";
-          roles = termRoles ++ roles;
-          modules = [
-            ./modules
-            {
-              _module.args = {
-                termFiles = term.files;
-                termSrc = dotfiles-term;
-                assets = dotfiles-assets;
-              };
-            }
-          ];
-        };
+        {
+          roles,
+          modules ? [ ],
+          username ? "hutao",
+          homeDirectory ? "/home/${username}",
+          pkgs ? null,
+        }:
+        term.mkHome (
+          {
+            inherit username homeDirectory roles;
+            modules = [
+              ./modules
+              {
+                _module.args = {
+                  termFiles = term.files;
+                  termSrc = dotfiles-term;
+                  assets = dotfiles-assets;
+                };
+              }
+            ]
+            ++ modules;
+          }
+          // lib.optionalAttrs (pkgs != null) { inherit pkgs; }
+        );
+
+      homeOf = roles: mkHome { roles = termRoles ++ roles; };
 
       homes = {
         # The apps' config on any desktop (KDE here, today).
-        workstation = mkHome [
+        workstation = homeOf [
           "apps"
           "peripherals"
           "assets"
         ];
         # A Hyprland + caelestia session as well.
-        hyprland = mkHome [
+        hyprland = homeOf [
           "hyprland"
           "apps"
           "peripherals"
@@ -86,6 +98,11 @@
     in
     {
       homeConfigurations = homes;
+
+      lib = {
+        inherit mkHome termRoles;
+        inherit (term) mkSwitch;
+      };
 
       apps.${system} = {
         # nix run .#switch -- the terminal and the desktop apps, in one switch.
@@ -137,6 +154,8 @@
                 pkgs.gawk
                 pkgs.procps
                 pkgs.python3
+                # flock, in hooks.d/g502.
+                pkgs.util-linux
               ];
             }
             ''
