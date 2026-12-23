@@ -231,6 +231,23 @@
               grep -qx 'mine {}' $XDG_CONFIG_HOME/floorp/a.default/chrome/userChrome.css.pre-dotfiles-desktop
               grep -qxF 'user_pref("a", 1);' $XDG_CONFIG_HOME/floorp/a.default/user.js
               [ "$(ls $XDG_CONFIG_HOME/floorp/a.default/chrome | wc -l)" = 2 ]
+
+              # spicetify-apply: finds Spotify through the spotify on PATH (a
+              # link into its own directory, as NixOS's is), past the launcher
+              # in ~/.local/bin, and copies that Apps to patch.
+              mkdir -p $TMPDIR/sp/pkg/Apps $TMPDIR/sp/bin $HOME/.local/bin $XDG_CONFIG_HOME/spotify
+              mkdir -p $XDG_CONFIG_HOME/spicetify/{Themes/caelestia,Extensions,CustomApps/marketplace}
+              touch $TMPDIR/sp/pkg/Apps/xpui.spa $TMPDIR/sp/pkg/v8_context_snapshot.bin $XDG_CONFIG_HOME/spotify/prefs \
+                $XDG_CONFIG_HOME/spicetify/Themes/caelestia/{user.css,theme.js} $XDG_CONFIG_HOME/spicetify/Extensions/hutao-settings.js
+              printf '#!/bin/sh\n' > $TMPDIR/sp/pkg/spotify
+              ln -s $TMPDIR/sp/pkg/spotify $TMPDIR/sp/bin/spotify
+              cp ${self}/home/apps/.local/bin/spotify $HOME/.local/bin/spotify
+              printf '#!/bin/sh\necho "$*" >> %s\n' $TMPDIR/sp/calls > $TMPDIR/sp/bin/spicetify
+              chmod +x $TMPDIR/sp/pkg/spotify $TMPDIR/sp/bin/spicetify $HOME/.local/bin/spotify
+              PATH=$HOME/.local/bin:$TMPDIR/sp/bin:$PATH bash ${self}/home/apps/.local/bin/spicetify-apply
+              [ -f $HOME/.local/share/spotify-spicetify/Apps/xpui.spa ]
+              [ "$(readlink $HOME/.local/share/spotify-spicetify/v8_context_snapshot.bin)" = $(readlink -f $TMPDIR/sp/pkg)/v8_context_snapshot.bin ]
+              grep -q 'backup apply' $TMPDIR/sp/calls
               touch $out
             '';
 

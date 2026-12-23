@@ -9,10 +9,20 @@
 set -euo pipefail
 
 command -v spicetify >/dev/null || exit 0
+# Spotify's own directory: where the spotify on PATH resolves to (any distro,
+# NixOS's store included), skipping ~/.local/bin/spotify, the launcher that
+# runs it against the copy; then the usual install paths.
 src=
-for d in /opt/spotify /usr/share/spotify /usr/lib/spotify; do
+while read -r s; do
+  [[ $s -ef $HOME/.local/bin/spotify ]] && continue
+  d=$(dirname "$(readlink -f "$s")")
   [[ -f $d/Apps/xpui.spa ]] && { src=$d; break; }
-done
+done < <(type -ap spotify)
+if [[ -z $src ]]; then
+  for d in /opt/spotify /usr/share/spotify /usr/lib/spotify; do
+    [[ -f $d/Apps/xpui.spa ]] && { src=$d; break; }
+  done
+fi
 [[ -n $src ]] || exit 0
 
 config=${XDG_CONFIG_HOME:-$HOME/.config}
