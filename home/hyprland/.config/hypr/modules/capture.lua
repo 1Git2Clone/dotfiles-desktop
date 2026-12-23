@@ -27,7 +27,10 @@ end
 hl.config({
   plugin = {
     hyprcapture = {
-      default_mode = "region",
+      -- Window mode renders windows when the overlay opens; region mode renders a
+      -- clicked window at click time, after the overlay took focus (Discord's GIFs
+      -- had paused). shortcut: back to "region" once HyprCapture fixes that upstream.
+      default_mode = "window",
       fullscreen_scope = "current",
       fusion_mode = true,
       window_background = "transparent",
