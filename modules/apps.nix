@@ -24,28 +24,13 @@ let
   };
 in
 {
-  options.term.browserProfiles = lib.mkOption {
-    type = lib.types.listOf lib.types.str;
-    default = [ ];
-    example = [ ".config/floorp/wozr4wdp.default" ];
-    description = ''
-      Firefox-family profile directories, relative to $HOME, that get
-      data/userChrome.css and the user.js pref that makes them read it.
-      profiles.ini stays the browser's.
-    '';
-  };
-
   config = lib.mkIf config.term.roles.apps {
     term.files =
       termFiles.fromDir ../home/apps
-      // lib.mergeAttrsList (
-        map (p: {
-          "${p}/chrome/userChrome.css".source = ../data/userChrome.css;
-          "${p}/user.js".source = pkgs.writeText "user.js" ''
-            user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-          '';
-        }) config.term.browserProfiles
-      )
+      // {
+        # Linked into every browser profile by browser-chrome-apply.
+        ".local/share/dotfiles-desktop/userChrome.css".source = ../data/userChrome.css;
+      }
       // lib.mapAttrs (_: name: {
         source = config.lib.file.mkOutOfStoreSymlink "${home}/.local/state/term-colors/${name}";
       }) rendered
@@ -61,6 +46,19 @@ in
           hash = "sha256-qfIz6aPQf+W+kMhnWVe67q7JkQPM/kTNw1eLH2XdxJo=";
         };
       };
+
+    # Every Firefox-family profile's userChrome.css; a profile's own is
+    # moved aside, never overwritten.
+    home.activation.browserChrome = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run env PATH="${
+        lib.makeBinPath [
+          pkgs.coreutils
+          pkgs.gawk
+          pkgs.gnugrep
+        ]
+      }:$PATH" ${pkgs.bash}/bin/bash "$HOME/.local/bin/browser-chrome-apply" \
+        || echo "browser-chrome-apply failed" >&2
+    '';
 
     # A no-op without spicetify, or before Spotify's first start.
     home.activation.spicetify = lib.hm.dag.entryAfter [ "termColors" ] ''

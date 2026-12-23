@@ -211,6 +211,26 @@
               jq -e '.bar.x == 1 and .appearance.font.headline.large.size == 24
                 and .appearance.font.headline.family == "F A" and .appearance.font.clock == "F A"
                 and .appearance.font.mono.family == "M B" and .appearance.font.scale == 1.1' $XDG_CONFIG_HOME/caelestia/shell.json
+              # browser-chrome-apply: every profile in profiles.ini (relative or
+              # absolute) gets the link and the pref; a profile's own
+              # userChrome.css is moved aside; user.js keeps its other prefs;
+              # a second run changes nothing.
+              share=$HOME/.local/share/dotfiles-desktop
+              mkdir -p $share $XDG_CONFIG_HOME/floorp/a.default/chrome $TMPDIR/abs.profile
+              echo '#x {}' > $share/userChrome.css
+              printf '[General]\nVersion=2\n\n[Profile0]\nName=a\nIsRelative=1\nPath=a.default\n\n[Profile1]\nName=b\nIsRelative=0\nPath=%s\n\n[Install1]\nDefault=a.default\n' \
+                $TMPDIR/abs.profile > $XDG_CONFIG_HOME/floorp/profiles.ini
+              echo 'mine {}' > $XDG_CONFIG_HOME/floorp/a.default/chrome/userChrome.css
+              echo 'user_pref("a", 1);' > $XDG_CONFIG_HOME/floorp/a.default/user.js
+              bash ${self}/home/apps/.local/bin/browser-chrome-apply
+              bash ${self}/home/apps/.local/bin/browser-chrome-apply
+              for p in $XDG_CONFIG_HOME/floorp/a.default $TMPDIR/abs.profile; do
+                [ "$(readlink $p/chrome/userChrome.css)" = $share/userChrome.css ]
+                [ "$(grep -c legacyUserProfileCustomizations $p/user.js)" = 1 ]
+              done
+              grep -qx 'mine {}' $XDG_CONFIG_HOME/floorp/a.default/chrome/userChrome.css.pre-dotfiles-desktop
+              grep -qxF 'user_pref("a", 1);' $XDG_CONFIG_HOME/floorp/a.default/user.js
+              [ "$(ls $XDG_CONFIG_HOME/floorp/a.default/chrome | wc -l)" = 2 ]
               touch $out
             '';
 

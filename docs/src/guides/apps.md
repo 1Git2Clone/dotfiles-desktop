@@ -41,11 +41,12 @@ template, so its colours follow the scheme.
 
 ## Browsers
 
-`term.browserProfiles` lists Firefox-family profile directories, relative to
-`$HOME` (`.config/floorp/wozr4wdp.default`). Each gets `chrome/userChrome.css`
-(it hides the sidebar's header row) and a `user.js` with the pref that makes
-the browser read it. `profiles.ini` stays the browser's. Empty by default,
-since a profile's name differs per machine.
+Every Firefox-family profile (Firefox, Floorp, Zen, LibreWolf), found from
+each browser's `profiles.ini` on every switch, gets `chrome/userChrome.css`
+(it hides the sidebar's header row) and, appended to its `user.js`, the pref
+that makes the browser read it. `browser-chrome-apply` does it; run it by
+hand after making a new profile. A profile's own `userChrome.css` is moved
+aside to `userChrome.css.pre-dotfiles-desktop`, never overwritten.
 
 CaelestiaFox and caelestia-tab colour the browser through native messaging
 helpers. On NixOS, nixos-dotfiles builds the browsers with both registered;

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# userChrome.css in every Firefox-family profile, found from each browser's
+# profiles.ini: a profile's directory name is random, so no file list could
+# name it. Each gets a link to ~/.local/share/dotfiles-desktop/userChrome.css
+# and, in user.js, the pref that makes the browser read it; the rest of
+# user.js is left as it is.
+#
+# A userChrome.css that is not that link is the profile's own: moved aside to
+# userChrome.css.pre-dotfiles-desktop, never overwritten. Activation runs it;
+# safe to run by hand after making a new profile.
+set -euo pipefail
+
+src=${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles-desktop/userChrome.css
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+suffix=.pre-dotfiles-desktop
+[[ -f $src ]] || exit 0
+
+for root in "$HOME/.mozilla/firefox" "$config/mozilla/firefox" "$config/floorp" \
+  "$HOME/.floorp" "$HOME/.zen" "$config/zen" "$HOME/.librewolf"; do
+  [[ -f $root/profiles.ini ]] || continue
+  # Path= of every [Profile*] section; relative unless IsRelative=0.
+  while IFS=$'\t' read -r path rel; do
+    [[ $rel == 0 ]] || path=$root/$path
+    [[ -d $path ]] || continue
+
+    css=$path/chrome/userChrome.css
+    if [[ -L $css && $(readlink "$css") == "$src" ]]; then
+      :
+    else
+      if [[ -e $css || -L $css ]]; then
+        dest=$css$suffix
+        [[ -e $dest || -L $dest ]] && dest=$dest.$(date +%s)
+        mv "$css" "$dest"
+        echo "browser-chrome-apply: moved ${css#"$HOME"/} -> ${dest#"$HOME"/}"
+      fi
+      mkdir -p "$path/chrome"
+      ln -s "$src" "$css"
+    fi
+
+    js=$path/user.js
+    # A link here is an older generation's whole-file user.js: replace it.
+    [[ -L $js ]] && rm "$js"
+    grep -qxF "$pref" "$js" 2>/dev/null || printf '%s\n' "$pref" >>"$js"
+  done < <(awk -F= '
+    /^\[/ { if (p != "") print p "\t" r; p = ""; r = 1; prof = /^\[Profile/; next }
+    prof && $1 == "Path" { p = substr($0, 6) }
+    prof && $1 == "IsRelative" { r = $2 }
+    END { if (p != "") print p "\t" r }
+  ' "$root/profiles.ini")
+done
