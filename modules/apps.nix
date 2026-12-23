@@ -24,9 +24,28 @@ let
   };
 in
 {
+  options.term.browserProfiles = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [ ];
+    example = [ ".config/floorp/wozr4wdp.default" ];
+    description = ''
+      Firefox-family profile directories, relative to $HOME, that get
+      data/userChrome.css and the user.js pref that makes them read it.
+      profiles.ini stays the browser's.
+    '';
+  };
+
   config = lib.mkIf config.term.roles.apps {
     term.files =
       termFiles.fromDir ../home/apps
+      // lib.mergeAttrsList (
+        map (p: {
+          "${p}/chrome/userChrome.css".source = ../data/userChrome.css;
+          "${p}/user.js".source = pkgs.writeText "user.js" ''
+            user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+          '';
+        }) config.term.browserProfiles
+      )
       // lib.mapAttrs (_: name: {
         source = config.lib.file.mkOutOfStoreSymlink "${home}/.local/state/term-colors/${name}";
       }) rendered

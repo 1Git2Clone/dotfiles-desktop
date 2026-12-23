@@ -1,0 +1,4 @@
+/* Only the sidebar's header row goes; the panel itself stays. */
+#sidebar-panel-header {
+  display: none;
+}

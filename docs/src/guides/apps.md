@@ -39,6 +39,18 @@ change.
 `.desktop` entries and icons from the `assets` role. MangoHud's config is a
 template, so its colours follow the scheme.
 
+## Browsers
+
+`term.browserProfiles` lists Firefox-family profile directories, relative to
+`$HOME` (`.config/floorp/wozr4wdp.default`). Each gets `chrome/userChrome.css`
+(it hides the sidebar's header row) and a `user.js` with the pref that makes
+the browser read it. `profiles.ini` stays the browser's. Empty by default,
+since a profile's name differs per machine.
+
+CaelestiaFox and caelestia-tab colour the browser through native messaging
+helpers. On NixOS, nixos-dotfiles builds the browsers with both registered;
+elsewhere run `caelestia-tab install` once.
+
 ## mpv
 
 `scripts/copy-filename.lua` binds Shift+C to copy the current file's name,

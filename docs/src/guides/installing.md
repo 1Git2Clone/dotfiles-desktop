@@ -70,6 +70,21 @@ sudo install -m644 data/polkit/50-mount-internal.rules /etc/polkit-1/rules.d/
 A Windows disk that wasn't shut down cleanly still refuses to mount read-write.
 Run `chkdsk C: /f` from Windows, with Fast Startup off.
 
+## From another flake
+
+`lib.mkHome` builds a home of any roles, with extra modules and the
+importer's own nixpkgs. nixos-dotfiles uses it to add its user packages to
+the same generation:
+
+```nix
+home = dotfiles-desktop.lib.mkHome {
+  roles = dotfiles-desktop.lib.termRoles ++ [ "hyprland" "apps" ];
+  modules = [ ./home ];
+  inherit pkgs;
+};
+switch = dotfiles-desktop.lib.mkSwitch "switch" home;
+```
+
 ## Not here
 
 These stay with the system's package management (nixos-dotfiles on NixOS):
