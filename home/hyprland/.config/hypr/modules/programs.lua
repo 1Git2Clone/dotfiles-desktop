@@ -1,4 +1,11 @@
 local home = os.getenv("HOME") or "~"
+-- modules/options.lua is written by the switch (term.caelestia.vulkan);
+-- absent, Vulkan stays the default.
+local ok, options = pcall(require, "modules.options")
+if not ok then
+  options = {}
+end
+local vulkan = options.caelestia_vulkan ~= false
 -- The session's own first (NixOS keeps everything there), else the FHS ones.
 local xdg_data_dirs = home
   .. "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:"
@@ -19,8 +26,9 @@ return {
   xdg_data_dirs = xdg_data_dirs,
   -- By name, because a rebuild restarts the shell with it too
   -- (home/apps/caelestia.nix), through `hyprctl eval`.
-  -- Log the selected Qt Quick backend so the Vulkan trial is observable.
-  shell = "QSG_RHI_BACKEND=vulkan QSG_INFO=1 QT_QPA_PLATFORMTHEME=hyprqt6engine XDG_DATA_DIRS="
+  -- QSG_INFO logs the Qt Quick backend it picked.
+  shell = (vulkan and "QSG_RHI_BACKEND=vulkan " or "")
+    .. "QSG_INFO=1 QT_QPA_PLATFORMTHEME=hyprqt6engine XDG_DATA_DIRS="
     .. xdg_data_dirs
     .. " caelestia shell -d",
   cursor_theme = "Hutao-Cursor",

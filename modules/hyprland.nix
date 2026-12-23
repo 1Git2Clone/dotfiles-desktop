@@ -62,6 +62,16 @@ let
   json = name: value: (pkgs.formats.json { }).generate name value;
 in
 {
+  options.term.caelestia.vulkan = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = ''
+      Run caelestia's Qt Quick on Vulkan rather than OpenGL: a third of the
+      CPU on the measured dashboard (docs: caelestia on Vulkan). Off where
+      the GPU's Vulkan driver misbehaves.
+    '';
+  };
+
   config = lib.mkIf config.term.roles.hyprland {
     term.files =
       termFiles.fromDir ../home/hyprland
@@ -70,6 +80,10 @@ in
       }) rendered
       // {
         ".config/caelestia/cli.json".source = json "cli.json" cliJson;
+        # What programs.lua reads; without it (a plain stow) the defaults.
+        ".config/hypr/modules/options.lua".source = pkgs.writeText "options.lua" ''
+          return { caelestia_vulkan = ${lib.boolToString config.term.caelestia.vulkan} }
+        '';
       }
       # SUPER+F6 toggles it (keybindings.lua).
       // termFiles.bin { inherit (inputs.cli-utils.lib.scriptFiles.desktop) "autoclicker.sh"; };
