@@ -21,6 +21,9 @@ function M.setup(programs)
 
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    -- A Wayland copy lives in the app it came from; this takes it over so it
+    -- outlives the app (closing a terminal emptied the clipboard).
+    hl.exec_cmd("wl-clip-persist --clipboard regular")
 
     hl.exec_cmd("trash-empty 30")
 

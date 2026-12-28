@@ -116,6 +116,7 @@ in
         "cliphist"
         "hyprpicker"
         "wl-paste"
+        "wl-clip-persist"
         "tesseract"
         "notify-send"
         # autoclicker.sh; it starts ydotoold itself, which needs /dev/uinput.
